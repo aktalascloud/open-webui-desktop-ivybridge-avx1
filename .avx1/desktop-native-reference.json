@@ -29,5 +29,12 @@
     "winpty-agent.exe": "692c507d978b10b6e78c8ea903a1e2c5d88600907547c3c7212972724b9e721c",
     "winpty.dll": "c80ec9677dafd63191dc6698984ec3adf122d8de3ebfd75c2a3b39e590f59ed1"
   },
-  "qualification": "NSIS digests and guest checks passed in reference CI; native PTY and installed app verified on Ivy Bridge before renderer-only repair"
+  "qualification": "NSIS digests and guest checks passed in reference CI; native PTY and installed app verified on Ivy Bridge before renderer-only repair",
+  "compatible_package_pairs": [
+    {
+      "package_json_sha256": "172de24697324353a5fdef8280ed154536939f8bf5e0dba3a0489b6b8e1a9c83",
+      "package_lock_sha256": "0deb370602dd563646b481bd8bd5b76f2cb78f2b0b368aada70d2ae0d9b70a8c",
+      "reason": "Tar 8 archive extraction update. Electron, node-pty and node-addon-api lock entries match the qualified native build."
+    }
+  ]
 }
