@@ -96,5 +96,10 @@
     "description": "Initialize new connection refresh bindings through a boolean getter instead of binding an undefined map entry to a bindable fallback. The previous runtime props_invalid_value exception prevented Desktop from opening WebUI and left the dock stale.",
     "verification": "Reproduced against installed EXE in a credential-free isolated profile; corrected renderer mounted the actual WebUI guest. Real remote-connection, refresh and external Terminal reconnect regressions pass on the same Electron/IPC runtime. Packaged CI repeats these interactions.",
     "native_scope": "Five PTY runtime binaries reused byte-for-byte from qualified source73c563c5/run41443363450; exact source/dependency/ABI/compiler/flag and binary fingerprints recorded, no native recompile."
+  },
+  {
+    "id": "DESK-359",
+    "description": "Pin tar 8.1.1 for runtime archive extraction and pass cancellation through the source stream. Locked production dependency audit has no high or critical findings.",
+    "url": "https://github.com/open-webui/desktop/pull/359"
   }
 ]
