@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "desktop",
   "upstream": "f09e8015f7ffa237f4f1b99177abf42c11cc99bc",
-  "snapshot_source": "8edbadbe24909db4a51d923bd64d21597119a103",
-  "downstream_tree_without_patches": "65ef9a81ab5811554020049f0b5b3d5878ce7f28",
+  "snapshot_source": "36644590cdb3db08d18d63cce95fb216d0bb7183",
+  "downstream_tree_without_patches": "0222165a81a0cda2af6dce3ce270eb67c8672416",
   "groups": [
     {
       "patch": "01-connection-isolation.patch",
@@ -138,7 +138,7 @@
         ".avx1/test_desktop_native.py",
         ".avx1/test_terminal.py"
       ],
-      "sha256": "6e34d10739103f3090030ef305f71d184f85ed4991bfd402eec478b1cb7d4c24"
+      "sha256": "083795ab44ec0b8e32e3e410053db61d1e318c7f855ba3a7c9e07ac3779105f7"
     },
     {
       "patch": "08-electron-packaging.patch",
@@ -221,7 +221,7 @@
     "04-localization.patch": "4ae84739ae58ba25e96aa215a5097cbe60b569b743fdd263ccaa13a65ae5153f",
     "05-desktop-shell.patch": "d8d54567d3aa42524f56a4bed938e742aa89f5d3b5c4345eae6104245342e0c0",
     "06-updates.patch": "4a0224db2a82d9d5b186e66e393439ae042490ee1096d6bbafc0f76f6ae1f870",
-    "07-avx-pty.patch": "6e34d10739103f3090030ef305f71d184f85ed4991bfd402eec478b1cb7d4c24",
+    "07-avx-pty.patch": "083795ab44ec0b8e32e3e410053db61d1e318c7f855ba3a7c9e07ac3779105f7",
     "08-electron-packaging.patch": "19a65f02771dd6e503387170ee3c88aee0f8f62a79d2619813156a752e3450b4",
     "09-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
     "10-ci-build.patch": "84857aa743c611e992e85543a1fccb320d85c09100431e06bf6dbf8ee72fd275",
@@ -229,6 +229,6 @@
     "12-fork-records.patch": "c3af6ea2e9f3ac9998c9a6b20d7273e88f341615b75471f399f1d5a7a4c5939e",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     "series": "9432fbe7c61ae1f40063a72f388a8fcd20020dc51d776e835652b3b6871cbaf3",
-    "README.md": "052523718372bf796c920bd491a0fc83472e610cd08ce6901fbcdef4c9de5070"
+    "README.md": "322fc2b9457d445bad94d29bedc67c6a9cbfb819255ccbaa9a7003f495c1ffaf"
   }
 }
