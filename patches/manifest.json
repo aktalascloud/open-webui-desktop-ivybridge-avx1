@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "desktop",
   "upstream": "f09e8015f7ffa237f4f1b99177abf42c11cc99bc",
-  "snapshot_source": "36644590cdb3db08d18d63cce95fb216d0bb7183",
-  "downstream_tree_without_patches": "0222165a81a0cda2af6dce3ce270eb67c8672416",
+  "snapshot_source": "fa5c0ab014b468136446eeb43c67c58523fa72d8",
+  "downstream_tree_without_patches": "69fa141d13f14a2682d5d959998566abb51362d5",
   "groups": [
     {
       "patch": "01-connection-isolation.patch",
@@ -127,7 +127,7 @@
         "dev-app-update.yml",
         "src/main/updater.ts"
       ],
-      "sha256": "4a0224db2a82d9d5b186e66e393439ae042490ee1096d6bbafc0f76f6ae1f870"
+      "sha256": "8c3d6be8f8c07486c830672abbe8c42b1fdbc91763d8b047abb0f238a0ffab4b"
     },
     {
       "patch": "07-avx-pty.patch",
@@ -220,7 +220,7 @@
     "03-managed-services.patch": "f3c911994419d902240b91a69e982d6c1375251abd837b72b0ff7642a2d856ce",
     "04-localization.patch": "4ae84739ae58ba25e96aa215a5097cbe60b569b743fdd263ccaa13a65ae5153f",
     "05-desktop-shell.patch": "d8d54567d3aa42524f56a4bed938e742aa89f5d3b5c4345eae6104245342e0c0",
-    "06-updates.patch": "4a0224db2a82d9d5b186e66e393439ae042490ee1096d6bbafc0f76f6ae1f870",
+    "06-updates.patch": "8c3d6be8f8c07486c830672abbe8c42b1fdbc91763d8b047abb0f238a0ffab4b",
     "07-avx-pty.patch": "083795ab44ec0b8e32e3e410053db61d1e318c7f855ba3a7c9e07ac3779105f7",
     "08-electron-packaging.patch": "19a65f02771dd6e503387170ee3c88aee0f8f62a79d2619813156a752e3450b4",
     "09-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
@@ -229,6 +229,6 @@
     "12-fork-records.patch": "c3af6ea2e9f3ac9998c9a6b20d7273e88f341615b75471f399f1d5a7a4c5939e",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     "series": "9432fbe7c61ae1f40063a72f388a8fcd20020dc51d776e835652b3b6871cbaf3",
-    "README.md": "322fc2b9457d445bad94d29bedc67c6a9cbfb819255ccbaa9a7003f495c1ffaf"
+    "README.md": "e8eac47d3b758b4ff5d41a66608ce5eab926038851164a0393e270347b9f8017"
   }
 }
