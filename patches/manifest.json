@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "desktop",
   "upstream": "f09e8015f7ffa237f4f1b99177abf42c11cc99bc",
-  "snapshot_source": "7d7fe95ba89ec01d1f8ee5d56f674659874c4681",
-  "downstream_tree_without_patches": "8779a6eac7f22b52b032c866fedfd27d4f0d5092",
+  "snapshot_source": "8edbadbe24909db4a51d923bd64d21597119a103",
+  "downstream_tree_without_patches": "65ef9a81ab5811554020049f0b5b3d5878ce7f28",
   "groups": [
     {
       "patch": "01-connection-isolation.patch",
@@ -51,13 +51,14 @@
         "src/main/process/outputBuffer.ts",
         "src/main/utils/index.ts",
         "src/main/utils/llamacpp.ts",
+        "src/main/utils/ollama.ts",
         "src/main/utils/open-terminal.ts",
         "src/renderer/src/lib/components/Main/Connections/TerminalDock.svelte",
         "src/renderer/src/lib/components/Main/Settings/InferenceRuntime.svelte",
         "src/renderer/src/lib/components/Main/Settings/OpenTerminal.svelte",
         "src/shared/terminal.ts"
       ],
-      "sha256": "3446f6ebc6ba09af2e637b4fdbc000c2f89e12a0d5a3d8a7840ddd86d50e1ba2"
+      "sha256": "f3c911994419d902240b91a69e982d6c1375251abd837b72b0ff7642a2d856ce"
     },
     {
       "patch": "04-localization.patch",
@@ -163,7 +164,7 @@
         "tsconfig.node.json",
         "tsconfig.web.json"
       ],
-      "sha256": "bb91f06e14725d57b7b11af82ab47975b353898240eb493db1143eafdefa7697"
+      "sha256": "19a65f02771dd6e503387170ee3c88aee0f8f62a79d2619813156a752e3450b4"
     },
     {
       "patch": "09-portable-install.patch",
@@ -210,24 +211,24 @@
         ".avx1/PATCHES.json",
         ".avx1/measurements/latest.json"
       ],
-      "sha256": "9e1c83e3c9040ba81d4a9fe91a6cd8cdf1c06d562e7a4d6ec6380cf217da5d04"
+      "sha256": "c3af6ea2e9f3ac9998c9a6b20d7273e88f341615b75471f399f1d5a7a4c5939e"
     }
   ],
   "files": {
     "01-connection-isolation.patch": "40e1141d2b5085eedb269141d703dae6cd57823259bae74f802cabebfca0c308",
     "02-voice-shortcuts.patch": "fa2a6fa33194561ef02411b1743e0730e679844d4c116e2f10f0825737ce3c97",
-    "03-managed-services.patch": "3446f6ebc6ba09af2e637b4fdbc000c2f89e12a0d5a3d8a7840ddd86d50e1ba2",
+    "03-managed-services.patch": "f3c911994419d902240b91a69e982d6c1375251abd837b72b0ff7642a2d856ce",
     "04-localization.patch": "4ae84739ae58ba25e96aa215a5097cbe60b569b743fdd263ccaa13a65ae5153f",
     "05-desktop-shell.patch": "d8d54567d3aa42524f56a4bed938e742aa89f5d3b5c4345eae6104245342e0c0",
     "06-updates.patch": "4a0224db2a82d9d5b186e66e393439ae042490ee1096d6bbafc0f76f6ae1f870",
     "07-avx-pty.patch": "6e34d10739103f3090030ef305f71d184f85ed4991bfd402eec478b1cb7d4c24",
-    "08-electron-packaging.patch": "bb91f06e14725d57b7b11af82ab47975b353898240eb493db1143eafdefa7697",
+    "08-electron-packaging.patch": "19a65f02771dd6e503387170ee3c88aee0f8f62a79d2619813156a752e3450b4",
     "09-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
     "10-ci-build.patch": "84857aa743c611e992e85543a1fccb320d85c09100431e06bf6dbf8ee72fd275",
     "11-project-docs.patch": "a58a44e4ab7303a1a6d72ffdf77ac0e402bc829a5a8d1ece4a3330fdd5d5b5ea",
-    "12-fork-records.patch": "9e1c83e3c9040ba81d4a9fe91a6cd8cdf1c06d562e7a4d6ec6380cf217da5d04",
+    "12-fork-records.patch": "c3af6ea2e9f3ac9998c9a6b20d7273e88f341615b75471f399f1d5a7a4c5939e",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     "series": "9432fbe7c61ae1f40063a72f388a8fcd20020dc51d776e835652b3b6871cbaf3",
-    "README.md": "5bb3afb6b6236d42a756b9abdfd3964df3e2ffbfbc694317f8a5181b469dc84f"
+    "README.md": "052523718372bf796c920bd491a0fc83472e610cd08ce6901fbcdef4c9de5070"
   }
 }

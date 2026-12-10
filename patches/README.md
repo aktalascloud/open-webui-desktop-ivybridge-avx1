@@ -5,7 +5,7 @@ Only currently applied maintainer differences from the exact official baseline a
 Mainstream-only commits, rejected proposals and reverted experiments are excluded.
 Коммиты самого mainstream, неприменённые предложения и отменённые эксперименты исключены.
 
-Official baseline: `f09e8015f7ffa237f4f1b99177abf42c11cc99bc`. Downstream snapshot: `7d7fe95ba89ec01d1f8ee5d56f674659874c4681`.
+Official baseline: `f09e8015f7ffa237f4f1b99177abf42c11cc99bc`. Downstream snapshot: `8edbadbe24909db4a51d923bd64d21597119a103`.
 Patches are already applied in this fork. Apply `series` only to a clean checkout of that exact baseline.
 В этом форке патчи уже применены. `series` предназначен только для чистого checkout указанной базы.
 Apply the numbered patches in the order listed in `series`. Each row describes one topic.
@@ -18,7 +18,7 @@ Independent managed WebUI/Terminal, isolated per-connection guests, account-boun
 |---:|---|---|---:|
 | 1 | [01-connection-isolation.patch](01-connection-isolation.patch) | Isolate WebView guests by connection and scope navigation and permissions / Изолирует WebView по подключениям и ограничивает навигацию и разрешения. | 7 |
 | 2 | [02-voice-shortcuts.patch](02-voice-shortcuts.patch) | Bind microphone shortcuts to account sessions and add recorder UI and cues / Привязывает голосовые команды к сессии аккаунта, добавляет интерфейс записи и сигналы. | 11 |
-| 3 | [03-managed-services.patch](03-managed-services.patch) | Track independently launched WebUI and Terminal, showing readiness and logs in Desktop / Отслеживает независимо запущенные WebUI и Terminal, показывает готовность и логи в Desktop. | 13 |
+| 3 | [03-managed-services.patch](03-managed-services.patch) | Track independently launched WebUI and Terminal, showing readiness and logs in Desktop / Отслеживает независимо запущенные WebUI и Terminal, показывает готовность и логи в Desktop. | 14 |
 | 4 | [04-localization.patch](04-localization.patch) | Translate Desktop menus and connection settings / Переводит меню Desktop и настройки подключений. | 14 |
 | 5 | [05-desktop-shell.patch](05-desktop-shell.patch) | Wire connection and setup screens, IPC and the Refresh binding into the Desktop shell / Связывает окна подключения и настройки, IPC и кнопку обновления. | 30 |
 | 6 | [06-updates.patch](06-updates.patch) | Point updates to the fork’s installer and verify update policy / Направляет обновления на установщик форка и проверяет политику обновлений. | 4 |

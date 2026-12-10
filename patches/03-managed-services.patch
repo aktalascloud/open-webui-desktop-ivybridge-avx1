@@ -807,6 +807,38 @@ index 611e933f6cd6b49e809589827305b11c5794dfd7..4c5310eb5b16e9c395c99cb06bb446e0
    return getLlamaCppInfo()
  }
  
+diff --git a/src/main/utils/ollama.ts b/src/main/utils/ollama.ts
+index 14619dd4571341595fe724110abe54232a805594..7a0d1b0fa4eae89e6a81c8937b2e90871f7398a6 100644
+--- a/src/main/utils/ollama.ts
++++ b/src/main/utils/ollama.ts
+@@ -2,8 +2,6 @@ import * as fs from 'node:fs'
+ import * as path from 'node:path'
+ import { execFile } from 'node:child_process'
+ import { promisify } from 'node:util'
+-import { pipeline } from 'node:stream/promises'
+-import { createZstdDecompress } from 'node:zlib'
+ import * as tar from 'tar'
+ import log from 'electron-log'
+ import { ManagedService, waitForReady } from '../process/managedService'
+@@ -172,17 +170,8 @@ const prepareOllama = async (
+         ],
+         { signal, windowsHide: true }
+       )
+-    } else if (asset.name.endsWith('.tar.zst')) {
+-      await pipeline(
+-        fs.createReadStream(archive),
+-        createZstdDecompress(),
+-        tar.x({ cwd: staging, strict: true }),
+-        { signal }
+-      )
+     } else {
+-      await pipeline(fs.createReadStream(archive), tar.x({ cwd: staging, strict: true }), {
+-        signal
+-      })
++      await tar.x({ cwd: staging, strict: true, input: fs.createReadStream(archive, { signal }) })
+     }
+     signal.throwIfAborted()
+     const binary = binaryIn(staging)
 diff --git a/src/main/utils/open-terminal.ts b/src/main/utils/open-terminal.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..0c4a252741a6cc6e74082b64cc2fd0581b9a2b8f

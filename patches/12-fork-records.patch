@@ -1,9 +1,9 @@
 diff --git a/.avx1/PATCHES.json b/.avx1/PATCHES.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..6c2b60b0742b3256501b1cc05734c51f7b93fb43
+index 0000000000000000000000000000000000000000..c99a0281fd5c6549c0873097965ad7dfe3de1abb
 --- /dev/null
 +++ b/.avx1/PATCHES.json
-@@ -0,0 +1,100 @@
+@@ -0,0 +1,105 @@
 +[
 +  {
 +    "id": "DESK-001",
@@ -102,6 +102,11 @@ index 0000000000000000000000000000000000000000..6c2b60b0742b3256501b1cc05734c51f
 +    "description": "Initialize new connection refresh bindings through a boolean getter instead of binding an undefined map entry to a bindable fallback. The previous runtime props_invalid_value exception prevented Desktop from opening WebUI and left the dock stale.",
 +    "verification": "Reproduced against installed EXE in a credential-free isolated profile; corrected renderer mounted the actual WebUI guest. Real remote-connection, refresh and external Terminal reconnect regressions pass on the same Electron/IPC runtime. Packaged CI repeats these interactions.",
 +    "native_scope": "Five PTY runtime binaries reused byte-for-byte from qualified source73c563c5/run41443363450; exact source/dependency/ABI/compiler/flag and binary fingerprints recorded, no native recompile."
++  },
++  {
++    "id": "DESK-359",
++    "description": "Pin tar 8.1.1 for runtime archive extraction and pass cancellation through the source stream. Locked production dependency audit has no high or critical findings.",
++    "url": "https://github.com/open-webui/desktop/pull/359"
 +  }
 +]
 diff --git a/.avx1/measurements/latest.json b/.avx1/measurements/latest.json

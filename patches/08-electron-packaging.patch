@@ -816,9 +816,18 @@ index 2e2ec8d0a8167da49f44a6b71ea5e5ed33382fb6..26b5bf745595ad1e2ffc7163d5941b99
 +  eslintConfigPrettier
 +)
 diff --git a/package-lock.json b/package-lock.json
-index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4daece53d14f 100644
+index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270f965140a 100644
 --- a/package-lock.json
 +++ b/package-lock.json
+@@ -24,7 +24,7 @@
+         "node-pty": "^1.1.0",
+         "svelte-sonner": "^1.1.0",
+         "tailwindcss": "^4.2.1",
+-        "tar": "^7.5.11",
++        "tar": "8.1.1",
+         "tippy.js": "^6.3.7"
+       },
+       "devDependencies": {
 @@ -47,13 +47,13 @@
        }
      },
@@ -1629,7 +1638,15 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/@humanwhocodes/module-importer": {
        "version": "1.0.1",
        "resolved": "https://registry.npmjs.org/@humanwhocodes/module-importer/-/module-importer-1.0.1.tgz",
-@@ -1628,9 +1425,9 @@
+@@ -1590,6 +1387,7 @@
+       "version": "4.0.1",
+       "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+       "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
++      "dev": true,
+       "license": "ISC",
+       "dependencies": {
+         "minipass": "^7.0.4"
+@@ -1628,9 +1426,9 @@
        }
      },
      "node_modules/@jridgewell/sourcemap-codec": {
@@ -1642,7 +1659,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT"
      },
      "node_modules/@jridgewell/trace-mapping": {
-@@ -1698,46 +1495,91 @@
+@@ -1698,47 +1496,92 @@
          "node": ">=10"
        }
      },
@@ -1712,6 +1729,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
 -      "version": "2.11.8",
 -      "resolved": "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz",
 -      "integrity": "sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==",
+-      "license": "MIT",
 +    "node_modules/@peculiar/utils": {
 +      "version": "2.0.3",
 +      "resolved": "https://registry.npmjs.org/@peculiar/utils/-/utils-2.0.3.tgz",
@@ -1756,10 +1774,11 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
 +      "version": "2.11.8",
 +      "resolved": "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz",
 +      "integrity": "sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==",
-       "license": "MIT",
++      "license": "MIT",
        "funding": {
          "type": "opencollective",
-@@ -2083,9 +1925,9 @@
+         "url": "https://opencollective.com/popperjs"
+@@ -2083,9 +1926,9 @@
        }
      },
      "node_modules/@sveltejs/acorn-typescript": {
@@ -1772,7 +1791,72 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT",
        "peerDependencies": {
          "acorn": "^8.9.0"
-@@ -2414,9 +2256,9 @@
+@@ -2354,6 +2197,64 @@
+         "node": ">=14.0.0"
+       }
+     },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core": {
++      "version": "1.8.1",
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "@emnapi/wasi-threads": "1.1.0",
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime": {
++      "version": "1.8.1",
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads": {
++      "version": "1.1.0",
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime": {
++      "version": "1.1.1",
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "@emnapi/core": "^1.7.1",
++        "@emnapi/runtime": "^1.7.1",
++        "@tybys/wasm-util": "^0.10.1"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util": {
++      "version": "0.10.1",
++      "inBundle": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "tslib": "^2.4.0"
++      }
++    },
++    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib": {
++      "version": "2.8.1",
++      "inBundle": true,
++      "license": "0BSD",
++      "optional": true
++    },
+     "node_modules/@tailwindcss/oxide-win32-arm64-msvc": {
+       "version": "4.2.1",
+       "resolved": "https://registry.npmjs.org/@tailwindcss/oxide-win32-arm64-msvc/-/oxide-win32-arm64-msvc-4.2.1.tgz",
+@@ -2414,9 +2315,9 @@
        }
      },
      "node_modules/@types/debug": {
@@ -1785,7 +1869,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -2480,18 +2322,6 @@
+@@ -2480,18 +2381,6 @@
          "undici-types": "~6.21.0"
        }
      },
@@ -1804,7 +1888,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/@types/responselike": {
        "version": "1.0.3",
        "resolved": "https://registry.npmjs.org/@types/responselike/-/responselike-1.0.3.tgz",
-@@ -2502,35 +2332,21 @@
+@@ -2502,35 +2391,21 @@
          "@types/node": "*"
        }
      },
@@ -1848,7 +1932,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -2540,15 +2356,15 @@
+@@ -2540,15 +2415,15 @@
          "url": "https://opencollective.com/typescript-eslint"
        },
        "peerDependencies": {
@@ -1869,7 +1953,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "engines": {
-@@ -2556,16 +2372,16 @@
+@@ -2556,16 +2431,16 @@
        }
      },
      "node_modules/@typescript-eslint/parser": {
@@ -1893,7 +1977,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "debug": "^4.4.3"
        },
        "engines": {
-@@ -2577,18 +2393,18 @@
+@@ -2577,18 +2452,18 @@
        },
        "peerDependencies": {
          "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
@@ -1918,7 +2002,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "debug": "^4.4.3"
        },
        "engines": {
-@@ -2599,18 +2415,18 @@
+@@ -2599,18 +2474,18 @@
          "url": "https://opencollective.com/typescript-eslint"
        },
        "peerDependencies": {
@@ -1943,7 +2027,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -2621,9 +2437,9 @@
+@@ -2621,9 +2496,9 @@
        }
      },
      "node_modules/@typescript-eslint/tsconfig-utils": {
@@ -1956,7 +2040,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "engines": {
-@@ -2634,21 +2450,21 @@
+@@ -2634,21 +2509,21 @@
          "url": "https://opencollective.com/typescript-eslint"
        },
        "peerDependencies": {
@@ -1986,7 +2070,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -2659,13 +2475,14 @@
+@@ -2659,13 +2534,14 @@
        },
        "peerDependencies": {
          "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
@@ -2005,7 +2089,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT",
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -2676,21 +2493,21 @@
+@@ -2676,21 +2552,21 @@
        }
      },
      "node_modules/@typescript-eslint/typescript-estree": {
@@ -2035,7 +2119,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -2700,13 +2517,52 @@
+@@ -2700,13 +2576,52 @@
          "url": "https://opencollective.com/typescript-eslint"
        },
        "peerDependencies": {
@@ -2092,7 +2176,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "ISC",
        "bin": {
-@@ -2717,16 +2573,16 @@
+@@ -2717,16 +2632,16 @@
        }
      },
      "node_modules/@typescript-eslint/utils": {
@@ -2115,7 +2199,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -2737,17 +2593,17 @@
+@@ -2737,17 +2652,17 @@
        },
        "peerDependencies": {
          "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
@@ -2138,7 +2222,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "eslint-visitor-keys": "^5.0.0"
        },
        "engines": {
-@@ -2772,9 +2628,9 @@
+@@ -2772,9 +2687,9 @@
        }
      },
      "node_modules/@xmldom/xmldom": {
@@ -2151,7 +2235,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "engines": {
-@@ -2796,13 +2652,6 @@
+@@ -2796,13 +2711,6 @@
          "addons/*"
        ]
      },
@@ -2165,7 +2249,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/abbrev": {
        "version": "4.0.0",
        "resolved": "https://registry.npmjs.org/abbrev/-/abbrev-4.0.0.tgz",
-@@ -2814,9 +2663,9 @@
+@@ -2814,9 +2722,9 @@
        }
      },
      "node_modules/acorn": {
@@ -2178,7 +2262,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT",
        "bin": {
          "acorn": "bin/acorn"
-@@ -2846,32 +2695,22 @@
+@@ -2846,32 +2754,22 @@
        }
      },
      "node_modules/ajv": {
@@ -2218,7 +2302,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/ansi-regex": {
        "version": "5.0.1",
        "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
-@@ -2898,40 +2737,36 @@
+@@ -2898,40 +2796,36 @@
          "url": "https://github.com/chalk/ansi-styles?sponsor=1"
        }
      },
@@ -2270,7 +2354,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "fs-extra": "^10.1.0",
          "hosted-git-info": "^4.1.0",
          "isbinaryfile": "^5.0.0",
-@@ -2939,7 +2774,8 @@
+@@ -2939,7 +2833,8 @@
          "js-yaml": "^4.1.0",
          "json5": "^2.2.3",
          "lazy-val": "^1.0.5",
@@ -2280,7 +2364,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "plist": "3.1.0",
          "proper-lockfile": "^4.1.2",
          "resedit": "^1.7.0",
-@@ -2947,14 +2783,15 @@
+@@ -2947,14 +2842,15 @@
          "tar": "^7.5.7",
          "temp-file": "^3.4.0",
          "tiny-async-pool": "1.3.0",
@@ -2298,7 +2382,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/app-builder-lib/node_modules/@electron/get": {
-@@ -3004,6 +2841,29 @@
+@@ -3004,6 +2900,29 @@
          "semver": "bin/semver.js"
        }
      },
@@ -2328,7 +2412,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/app-builder-lib/node_modules/ci-info": {
        "version": "4.3.1",
        "resolved": "https://registry.npmjs.org/ci-info/-/ci-info-4.3.1.tgz",
-@@ -3020,42 +2880,30 @@
+@@ -3020,42 +2939,30 @@
          "node": ">=8"
        }
      },
@@ -2387,10 +2471,27 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/app-builder-lib/node_modules/semver": {
-@@ -3071,6 +2919,16 @@
+@@ -3071,6 +2978,43 @@
          "node": ">=10"
        }
      },
++    "node_modules/app-builder-lib/node_modules/tar": {
++      "version": "7.5.24",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
++      "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
++      "dev": true,
++      "license": "BlueOak-1.0.0",
++      "dependencies": {
++        "@isaacs/fs-minipass": "^4.0.0",
++        "chownr": "^3.0.0",
++        "minipass": "^7.1.2",
++        "minizlib": "^3.1.0",
++        "yallist": "^5.0.0"
++      },
++      "engines": {
++        "node": ">=18"
++      }
++    },
 +    "node_modules/app-builder-lib/node_modules/universalify": {
 +      "version": "0.1.2",
 +      "resolved": "https://registry.npmjs.org/universalify/-/universalify-0.1.2.tgz",
@@ -2401,10 +2502,20 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
 +        "node": ">= 4.0.0"
 +      }
 +    },
++    "node_modules/app-builder-lib/node_modules/yallist": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
++      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
++      "dev": true,
++      "license": "BlueOak-1.0.0",
++      "engines": {
++        "node": ">=18"
++      }
++    },
      "node_modules/argparse": {
        "version": "2.0.1",
        "resolved": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz",
-@@ -3086,26 +2944,19 @@
+@@ -3086,26 +3030,19 @@
          "node": ">= 0.4"
        }
      },
@@ -2442,7 +2553,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/async": {
-@@ -3142,6 +2993,13 @@
+@@ -3142,6 +3079,13 @@
          "node": ">= 4.0.0"
        }
      },
@@ -2456,7 +2567,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/axobject-query": {
        "version": "4.1.0",
        "resolved": "https://registry.npmjs.org/axobject-query/-/axobject-query-4.1.0.tgz",
-@@ -3152,14 +3010,11 @@
+@@ -3152,14 +3096,11 @@
        }
      },
      "node_modules/balanced-match": {
@@ -2475,7 +2586,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      },
      "node_modules/base64-js": {
        "version": "1.5.1",
-@@ -3183,9 +3038,9 @@
+@@ -3183,9 +3124,9 @@
        "license": "MIT"
      },
      "node_modules/baseline-browser-mapping": {
@@ -2488,7 +2599,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "Apache-2.0",
        "bin": {
-@@ -3195,6 +3050,13 @@
+@@ -3195,6 +3136,13 @@
          "node": ">=6.0.0"
        }
      },
@@ -2502,7 +2613,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/boolean": {
        "version": "3.2.0",
        "resolved": "https://registry.npmjs.org/boolean/-/boolean-3.2.0.tgz",
-@@ -3205,22 +3067,20 @@
+@@ -3205,22 +3153,20 @@
        "optional": true
      },
      "node_modules/brace-expansion": {
@@ -2533,7 +2644,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "funding": [
          {
-@@ -3238,11 +3098,11 @@
+@@ -3238,11 +3184,11 @@
        ],
        "license": "MIT",
        "dependencies": {
@@ -2550,7 +2661,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "bin": {
          "browserslist": "cli.js"
-@@ -3251,32 +3111,6 @@
+@@ -3251,50 +3197,22 @@
          "node": "^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7"
        }
      },
@@ -2580,10 +2691,15 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
 -        "ieee754": "^1.1.13"
 -      }
 -    },
-     "node_modules/buffer-from": {
-       "version": "1.1.2",
-       "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
-@@ -3285,16 +3119,14 @@
+-    "node_modules/buffer-from": {
+-      "version": "1.1.2",
+-      "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
+-      "integrity": "sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==",
++    "node_modules/buffer-from": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
++      "integrity": "sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==",
+       "dev": true,
        "license": "MIT"
      },
      "node_modules/builder-util": {
@@ -2604,7 +2720,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "chalk": "^4.1.2",
          "cross-spawn": "^7.0.6",
          "debug": "^4.3.4",
-@@ -3307,12 +3139,15 @@
+@@ -3307,12 +3225,15 @@
          "stat-mode": "^1.0.0",
          "temp-file": "^3.4.0",
          "tiny-async-pool": "1.3.0"
@@ -2623,7 +2739,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT",
        "dependencies": {
          "debug": "^4.3.4",
-@@ -3322,42 +3157,14 @@
+@@ -3322,42 +3243,14 @@
          "node": ">=12.0.0"
        }
      },
@@ -2671,7 +2787,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/cac": {
-@@ -3424,9 +3231,9 @@
+@@ -3424,9 +3317,9 @@
        }
      },
      "node_modules/caniuse-lite": {
@@ -2684,7 +2800,15 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "funding": [
          {
-@@ -3509,24 +3316,6 @@
+@@ -3481,6 +3374,7 @@
+       "version": "3.0.0",
+       "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+       "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
++      "dev": true,
+       "license": "BlueOak-1.0.0",
+       "engines": {
+         "node": ">=18"
+@@ -3509,24 +3403,6 @@
          "node": ">=8"
        }
      },
@@ -2709,7 +2833,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/cliui": {
        "version": "8.0.1",
        "resolved": "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz",
-@@ -3632,23 +3421,11 @@
+@@ -3632,23 +3508,11 @@
        "license": "MIT"
      },
      "node_modules/core-util-is": {
@@ -2737,7 +2861,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      },
      "node_modules/cross-dirname": {
        "version": "0.1.0",
-@@ -3849,9 +3626,9 @@
+@@ -3849,9 +3713,9 @@
        "optional": true
      },
      "node_modules/devalue": {
@@ -2750,7 +2874,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT"
      },
      "node_modules/dir-compare": {
-@@ -3865,117 +3642,17 @@
+@@ -3865,117 +3729,17 @@
          "p-limit": "^3.1.0 "
        }
      },
@@ -2873,7 +2997,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/dotenv": {
-@@ -4022,6 +3699,16 @@
+@@ -4022,6 +3786,16 @@
          "node": ">= 0.4"
        }
      },
@@ -2890,7 +3014,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/ejs": {
        "version": "3.1.10",
        "resolved": "https://registry.npmjs.org/ejs/-/ejs-3.1.10.tgz",
-@@ -4057,18 +3744,18 @@
+@@ -4057,18 +3831,18 @@
        }
      },
      "node_modules/electron-builder": {
@@ -2916,7 +3040,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "fs-extra": "^10.1.0",
          "lazy-val": "^1.0.5",
          "simple-update-notifier": "2.0.0",
-@@ -4083,56 +3770,18 @@
+@@ -4083,56 +3857,18 @@
        }
      },
      "node_modules/electron-builder-squirrel-windows": {
@@ -2978,7 +3102,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/electron-log": {
        "version": "5.4.3",
        "resolved": "https://registry.npmjs.org/electron-log/-/electron-log-5.4.3.tgz",
-@@ -4143,15 +3792,16 @@
+@@ -4143,15 +3879,16 @@
        }
      },
      "node_modules/electron-publish": {
@@ -3000,7 +3124,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "chalk": "^4.1.2",
          "form-data": "^4.0.5",
          "fs-extra": "^10.1.0",
-@@ -4159,58 +3809,20 @@
+@@ -4159,58 +3896,20 @@
          "mime": "^2.5.2"
        }
      },
@@ -3066,7 +3190,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "fs-extra": "^10.1.0",
          "js-yaml": "^4.1.0",
          "lazy-val": "^1.0.5",
-@@ -4220,32 +3832,6 @@
+@@ -4220,32 +3919,6 @@
          "tiny-typed-emitter": "^2.1.0"
        }
      },
@@ -3099,7 +3223,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/electron-updater/node_modules/semver": {
        "version": "7.7.4",
        "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-@@ -4258,15 +3844,6 @@
+@@ -4258,15 +3931,6 @@
          "node": ">=10"
        }
      },
@@ -3115,7 +3239,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/electron-vite": {
        "version": "5.0.0",
        "resolved": "https://registry.npmjs.org/electron-vite/-/electron-vite-5.0.0.tgz",
-@@ -4335,6 +3912,28 @@
+@@ -4335,6 +3999,28 @@
          "node": ">=6 <7 || >=8"
        }
      },
@@ -3144,7 +3268,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/electron/node_modules/@types/node": {
        "version": "24.19.2",
        "resolved": "https://registry.npmjs.org/@types/node/-/node-24.19.2.tgz",
-@@ -4418,9 +4017,9 @@
+@@ -4418,9 +4104,9 @@
        }
      },
      "node_modules/es-object-atoms": {
@@ -3157,7 +3281,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -4520,9 +4119,10 @@
+@@ -4520,9 +4206,10 @@
        }
      },
      "node_modules/eslint": {
@@ -3171,7 +3295,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -4531,8 +4131,8 @@
+@@ -4531,8 +4218,8 @@
          "@eslint/config-array": "^0.21.2",
          "@eslint/config-helpers": "^0.4.2",
          "@eslint/core": "^0.17.0",
@@ -3182,7 +3306,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "@eslint/plugin-kit": "^0.4.1",
          "@humanfs/node": "^0.16.6",
          "@humanwhocodes/module-importer": "^1.0.1",
-@@ -4596,14 +4196,14 @@
+@@ -4596,14 +4283,14 @@
        }
      },
      "node_modules/eslint-plugin-prettier": {
@@ -3201,7 +3325,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^14.18.0 || >=16.0.0"
-@@ -4627,9 +4227,9 @@
+@@ -4627,9 +4314,9 @@
        }
      },
      "node_modules/eslint-plugin-svelte": {
@@ -3214,7 +3338,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -4642,7 +4242,7 @@
+@@ -4642,7 +4329,7 @@
          "postcss-load-config": "^3.1.4",
          "postcss-safe-parser": "^7.0.0",
          "semver": "^7.6.3",
@@ -3223,7 +3347,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -4703,36 +4303,29 @@
+@@ -4703,36 +4390,29 @@
          "url": "https://opencollective.com/eslint"
        }
      },
@@ -3277,7 +3401,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      },
      "node_modules/esm-env": {
        "version": "1.2.2",
-@@ -4772,13 +4365,20 @@
+@@ -4772,13 +4452,20 @@
        }
      },
      "node_modules/esrap": {
@@ -3302,7 +3426,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/esrecurse": {
-@@ -4821,17 +4421,6 @@
+@@ -4821,17 +4508,6 @@
        "dev": true,
        "license": "Apache-2.0"
      },
@@ -3320,7 +3444,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/fast-deep-equal": {
        "version": "3.1.3",
        "resolved": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
-@@ -4860,6 +4449,23 @@
+@@ -4860,6 +4536,23 @@
        "dev": true,
        "license": "MIT"
      },
@@ -3344,7 +3468,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/fdir": {
        "version": "6.5.0",
        "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
-@@ -4900,17 +4506,10 @@
+@@ -4900,17 +4593,10 @@
          "minimatch": "^5.0.1"
        }
      },
@@ -3365,7 +3489,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -4969,22 +4568,36 @@
+@@ -4969,22 +4655,36 @@
        "license": "ISC"
      },
      "node_modules/form-data": {
@@ -3407,7 +3531,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/fs.realpath": {
        "version": "1.0.0",
        "resolved": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz",
-@@ -5126,37 +4739,6 @@
+@@ -5126,37 +4826,6 @@
          "node": ">=10.13.0"
        }
      },
@@ -3445,7 +3569,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/global-agent": {
        "version": "3.0.0",
        "resolved": "https://registry.npmjs.org/global-agent/-/global-agent-3.0.0.tgz",
-@@ -5177,9 +4759,9 @@
+@@ -5177,9 +4846,9 @@
        }
      },
      "node_modules/global-agent/node_modules/semver": {
@@ -3458,7 +3582,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "ISC",
        "optional": true,
-@@ -5320,9 +4902,9 @@
+@@ -5320,9 +4989,9 @@
        }
      },
      "node_modules/hasown": {
@@ -3471,7 +3595,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -5366,9 +4948,9 @@
+@@ -5366,9 +5035,9 @@
        "license": "ISC"
      },
      "node_modules/http-cache-semantics": {
@@ -3484,7 +3608,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "BSD-2-Clause"
      },
-@@ -5473,59 +5055,6 @@
+@@ -5473,59 +5142,6 @@
          "url": "https://opencollective.com/iconoir"
        }
      },
@@ -3544,7 +3668,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/ignore": {
        "version": "5.3.2",
        "resolved": "https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz",
-@@ -5624,6 +5153,13 @@
+@@ -5624,6 +5240,13 @@
          "@types/estree": "^1.0.6"
        }
      },
@@ -3558,7 +3682,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/isbinaryfile": {
        "version": "5.0.7",
        "resolved": "https://registry.npmjs.org/isbinaryfile/-/isbinaryfile-5.0.7.tgz",
-@@ -5682,9 +5218,19 @@
+@@ -5682,9 +5305,19 @@
        "license": "MIT"
      },
      "node_modules/js-yaml": {
@@ -3581,7 +3705,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT",
        "dependencies": {
          "argparse": "^2.0.1"
-@@ -5714,9 +5260,9 @@
+@@ -5714,9 +5347,9 @@
        "license": "MIT"
      },
      "node_modules/json-schema-traverse": {
@@ -3594,7 +3718,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT"
      },
-@@ -5749,11 +5295,13 @@
+@@ -5749,11 +5382,13 @@
        }
      },
      "node_modules/jsonfile": {
@@ -3612,7 +3736,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "optionalDependencies": {
          "graceful-fs": "^4.1.6"
        }
-@@ -6077,9 +5625,9 @@
+@@ -6077,9 +5712,9 @@
        }
      },
      "node_modules/lodash": {
@@ -3625,7 +3749,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT"
      },
-@@ -6203,19 +5751,16 @@
+@@ -6203,19 +5838,16 @@
        }
      },
      "node_modules/minimatch": {
@@ -3651,7 +3775,23 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/minimist": {
-@@ -6280,9 +5825,9 @@
+@@ -6232,6 +5864,7 @@
+       "version": "7.1.3",
+       "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+       "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
++      "dev": true,
+       "license": "BlueOak-1.0.0",
+       "engines": {
+         "node": ">=16 || 14 >=14.17"
+@@ -6241,6 +5874,7 @@
+       "version": "3.1.0",
+       "resolved": "https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz",
+       "integrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
++      "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "minipass": "^7.1.2"
+@@ -6280,9 +5914,9 @@
        "license": "MIT"
      },
      "node_modules/nanoid": {
@@ -3664,7 +3804,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "funding": [
          {
            "type": "github",
-@@ -6318,9 +5863,9 @@
+@@ -6318,9 +5952,9 @@
        }
      },
      "node_modules/node-abi/node_modules/semver": {
@@ -3677,7 +3817,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "ISC",
        "bin": {
-@@ -6330,14 +5875,6 @@
+@@ -6330,14 +5964,6 @@
          "node": ">=10"
        }
      },
@@ -3692,7 +3832,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/node-api-version": {
        "version": "0.2.1",
        "resolved": "https://registry.npmjs.org/node-api-version/-/node-api-version-0.2.1.tgz",
-@@ -6349,9 +5886,9 @@
+@@ -6349,9 +5975,9 @@
        }
      },
      "node_modules/node-api-version/node_modules/semver": {
@@ -3705,10 +3845,44 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "ISC",
        "bin": {
-@@ -6425,6 +5962,13 @@
+@@ -6409,6 +6035,23 @@
+         "node": ">=10"
+       }
+     },
++    "node_modules/node-gyp/node_modules/tar": {
++      "version": "7.5.24",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
++      "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
++      "dev": true,
++      "license": "BlueOak-1.0.0",
++      "dependencies": {
++        "@isaacs/fs-minipass": "^4.0.0",
++        "chownr": "^3.0.0",
++        "minipass": "^7.1.2",
++        "minizlib": "^3.1.0",
++        "yallist": "^5.0.0"
++      },
++      "engines": {
++        "node": ">=18"
++      }
++    },
+     "node_modules/node-gyp/node_modules/which": {
+       "version": "6.0.1",
+       "resolved": "https://registry.npmjs.org/which/-/which-6.0.1.tgz",
+@@ -6425,6 +6068,23 @@
          "node": "^20.17.0 || >=22.9.0"
        }
      },
++    "node_modules/node-gyp/node_modules/yallist": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
++      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
++      "dev": true,
++      "license": "BlueOak-1.0.0",
++      "engines": {
++        "node": ">=18"
++      }
++    },
 +    "node_modules/node-int64": {
 +      "version": "0.4.0",
 +      "resolved": "https://registry.npmjs.org/node-int64/-/node-int64-0.4.0.tgz",
@@ -3719,7 +3893,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/node-pty": {
        "version": "1.1.0",
        "resolved": "https://registry.npmjs.org/node-pty/-/node-pty-1.1.0.tgz",
-@@ -6442,11 +5986,14 @@
+@@ -6442,11 +6102,14 @@
        "license": "MIT"
      },
      "node_modules/node-releases": {
@@ -3738,7 +3912,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      },
      "node_modules/nopt": {
        "version": "9.0.0",
-@@ -6634,9 +6181,9 @@
+@@ -6634,9 +6297,9 @@
        "license": "ISC"
      },
      "node_modules/picomatch": {
@@ -3751,7 +3925,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "MIT",
        "engines": {
          "node": ">=12"
-@@ -6645,6 +6192,27 @@
+@@ -6645,6 +6308,27 @@
          "url": "https://github.com/sponsors/jonschlinkert"
        }
      },
@@ -3779,7 +3953,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/plist": {
        "version": "3.1.0",
        "resolved": "https://registry.npmjs.org/plist/-/plist-3.1.0.tgz",
-@@ -6661,9 +6229,9 @@
+@@ -6661,9 +6345,9 @@
        }
      },
      "node_modules/postcss": {
@@ -3792,7 +3966,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "funding": [
          {
            "type": "opencollective",
-@@ -6680,9 +6248,9 @@
+@@ -6680,9 +6364,9 @@
        ],
        "license": "MIT",
        "dependencies": {
@@ -3804,7 +3978,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^10 || ^12 || >=14"
-@@ -6719,9 +6287,9 @@
+@@ -6719,9 +6403,9 @@
        }
      },
      "node_modules/postcss-load-config/node_modules/yaml": {
@@ -3817,7 +3991,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "ISC",
        "engines": {
-@@ -6783,9 +6351,9 @@
+@@ -6783,9 +6467,9 @@
        }
      },
      "node_modules/postcss-selector-parser": {
@@ -3830,7 +4004,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -6886,6 +6454,13 @@
+@@ -6886,6 +6570,13 @@
          "node": "^20.17.0 || >=22.9.0"
        }
      },
@@ -3844,7 +4018,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/progress": {
        "version": "2.0.3",
        "resolved": "https://registry.npmjs.org/progress/-/progress-2.0.3.tgz",
-@@ -6942,6 +6517,26 @@
+@@ -6942,6 +6633,26 @@
          "node": ">=6"
        }
      },
@@ -3871,7 +4045,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/quick-lru": {
        "version": "5.1.1",
        "resolved": "https://registry.npmjs.org/quick-lru/-/quick-lru-5.1.1.tgz",
-@@ -6968,6 +6563,22 @@
+@@ -6968,6 +6679,22 @@
          "read-binary-file-arch": "cli.js"
        }
      },
@@ -3894,7 +4068,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/readdirp": {
        "version": "4.1.2",
        "resolved": "https://registry.npmjs.org/readdirp/-/readdirp-4.1.2.tgz",
-@@ -6992,6 +6603,16 @@
+@@ -6992,6 +6719,16 @@
          "node": ">=0.10.0"
        }
      },
@@ -3911,7 +4085,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/resedit": {
        "version": "1.7.2",
        "resolved": "https://registry.npmjs.org/resedit/-/resedit-1.7.2.tgz",
-@@ -7157,17 +6778,17 @@
+@@ -7157,17 +6894,17 @@
          "node": ">=6"
        }
      },
@@ -3936,7 +4110,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "WTFPL OR ISC",
        "dependencies": {
-@@ -7175,9 +6796,9 @@
+@@ -7175,9 +6912,9 @@
        }
      },
      "node_modules/sax": {
@@ -3949,7 +4123,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "BlueOak-1.0.0",
        "engines": {
          "node": ">=11.0.0"
-@@ -7274,34 +6895,6 @@
+@@ -7274,34 +7011,6 @@
          "node": ">=10"
        }
      },
@@ -3984,7 +4158,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/source-map": {
        "version": "0.6.1",
        "resolved": "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz",
-@@ -7313,9 +6906,9 @@
+@@ -7313,9 +7022,9 @@
        }
      },
      "node_modules/source-map-js": {
@@ -3997,7 +4171,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "license": "BSD-3-Clause",
        "engines": {
          "node": ">=0.10.0"
-@@ -7350,6 +6943,16 @@
+@@ -7350,6 +7059,16 @@
          "node": ">= 6"
        }
      },
@@ -4014,7 +4188,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/string-width": {
        "version": "4.2.3",
        "resolved": "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz",
-@@ -7417,23 +7020,22 @@
+@@ -7417,23 +7136,22 @@
        }
      },
      "node_modules/svelte": {
@@ -4048,7 +4222,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "is-reference": "^3.0.3",
          "locate-character": "^3.0.0",
          "magic-string": "^0.30.11",
-@@ -7468,9 +7070,9 @@
+@@ -7468,9 +7186,9 @@
        }
      },
      "node_modules/svelte-eslint-parser": {
@@ -4061,7 +4235,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -7484,7 +7086,7 @@
+@@ -7484,7 +7202,7 @@
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0",
@@ -4070,7 +4244,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "funding": {
          "url": "https://github.com/sponsors/ota-meshi"
-@@ -7499,9 +7101,9 @@
+@@ -7499,9 +7217,9 @@
        }
      },
      "node_modules/svelte-eslint-parser/node_modules/semver": {
@@ -4083,7 +4257,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "ISC",
        "bin": {
-@@ -7523,14 +7125,21 @@
+@@ -7523,14 +7241,21 @@
          "svelte": "^5.0.0"
        }
      },
@@ -4109,20 +4283,40 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^14.18.0 || >=16.0.0"
-@@ -7559,9 +7168,9 @@
+@@ -7559,28 +7284,12 @@
        }
      },
      "node_modules/tar": {
 -      "version": "7.5.11",
 -      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.11.tgz",
 -      "integrity": "sha512-ChjMH33/KetonMTAtpYdgUFr0tbz69Fp2v7zWxQfYZX4g5ZN2nOBXm1R2xyA+lMIKrLKIoKAwFj93jE/avX9cQ==",
-+      "version": "7.5.22",
-+      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
-+      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
+-      "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "@isaacs/fs-minipass": "^4.0.0",
+-        "chownr": "^3.0.0",
+-        "minipass": "^7.1.2",
+-        "minizlib": "^3.1.0",
+-        "yallist": "^5.0.0"
+-      },
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+-    "node_modules/tar/node_modules/yallist": {
+-      "version": "5.0.0",
+-      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
+-      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
++      "version": "8.1.1",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-8.1.1.tgz",
++      "integrity": "sha512-PKbN6g5KthXDjceiEVoYuwBoa0rZmZL6McGUgGwypU/kS8YEiZdY4ySgvx1y0g/zS4JP9OR5vQMFnfKnf0FyiA==",
        "license": "BlueOak-1.0.0",
-       "dependencies": {
-         "@isaacs/fs-minipass": "^4.0.0",
-@@ -7609,44 +7218,6 @@
+       "engines": {
+-        "node": ">=18"
++        "node": ">=22"
+       }
+     },
+     "node_modules/temp": {
+@@ -7609,44 +7318,6 @@
          "fs-extra": "^10.0.0"
        }
      },
@@ -4167,7 +4361,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/tiny-async-pool": {
        "version": "1.3.0",
        "resolved": "https://registry.npmjs.org/tiny-async-pool/-/tiny-async-pool-1.3.0.tgz",
-@@ -7699,9 +7270,9 @@
+@@ -7699,9 +7370,9 @@
        }
      },
      "node_modules/tmp": {
@@ -4180,7 +4374,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "engines": {
-@@ -7729,9 +7300,9 @@
+@@ -7729,9 +7400,9 @@
        }
      },
      "node_modules/ts-api-utils": {
@@ -4193,7 +4387,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "license": "MIT",
        "engines": {
-@@ -7741,6 +7312,13 @@
+@@ -7741,6 +7412,13 @@
          "typescript": ">=4.8.4"
        }
      },
@@ -4201,13 +4395,13 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
 +      "version": "2.9.1",
 +      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
 +      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
-+      "devOptional": true,
++      "dev": true,
 +      "license": "0BSD"
 +    },
      "node_modules/type-check": {
        "version": "0.4.0",
        "resolved": "https://registry.npmjs.org/type-check/-/type-check-0.4.0.tgz",
-@@ -7783,16 +7361,16 @@
+@@ -7783,16 +7461,16 @@
        }
      },
      "node_modules/typescript-eslint": {
@@ -4231,7 +4425,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        },
        "engines": {
          "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-@@ -7803,7 +7381,7 @@
+@@ -7803,7 +7481,7 @@
        },
        "peerDependencies": {
          "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
@@ -4240,7 +4434,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/undici": {
-@@ -7824,19 +7402,47 @@
+@@ -7824,19 +7502,47 @@
        "license": "MIT"
      },
      "node_modules/universalify": {
@@ -4295,7 +4489,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "dev": true,
        "funding": [
          {
-@@ -7888,29 +7494,13 @@
+@@ -7888,29 +7594,13 @@
        "dev": true,
        "license": "MIT"
      },
@@ -4329,7 +4523,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
          "fdir": "^6.5.0",
          "picomatch": "^4.0.3",
          "postcss": "^8.5.6",
-@@ -7979,9 +7569,9 @@
+@@ -7979,9 +7669,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/aix-ppc64": {
@@ -4342,7 +4536,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "ppc64"
        ],
-@@ -7995,9 +7585,9 @@
+@@ -7995,9 +7685,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/android-arm": {
@@ -4355,7 +4549,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm"
        ],
-@@ -8011,9 +7601,9 @@
+@@ -8011,9 +7701,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/android-arm64": {
@@ -4368,7 +4562,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8027,9 +7617,9 @@
+@@ -8027,9 +7717,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/android-x64": {
@@ -4381,7 +4575,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8043,9 +7633,9 @@
+@@ -8043,9 +7733,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/darwin-arm64": {
@@ -4394,7 +4588,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8059,9 +7649,9 @@
+@@ -8059,9 +7749,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/darwin-x64": {
@@ -4407,7 +4601,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8075,9 +7665,9 @@
+@@ -8075,9 +7765,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/freebsd-arm64": {
@@ -4420,7 +4614,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8091,9 +7681,9 @@
+@@ -8091,9 +7781,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/freebsd-x64": {
@@ -4433,7 +4627,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8107,9 +7697,9 @@
+@@ -8107,9 +7797,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-arm": {
@@ -4446,7 +4640,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm"
        ],
-@@ -8123,9 +7713,9 @@
+@@ -8123,9 +7813,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-arm64": {
@@ -4459,7 +4653,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8139,9 +7729,9 @@
+@@ -8139,9 +7829,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-ia32": {
@@ -4472,7 +4666,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "ia32"
        ],
-@@ -8155,9 +7745,9 @@
+@@ -8155,9 +7845,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-loong64": {
@@ -4485,7 +4679,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "loong64"
        ],
-@@ -8171,9 +7761,9 @@
+@@ -8171,9 +7861,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-mips64el": {
@@ -4498,7 +4692,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "mips64el"
        ],
-@@ -8187,9 +7777,9 @@
+@@ -8187,9 +7877,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-ppc64": {
@@ -4511,7 +4705,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "ppc64"
        ],
-@@ -8203,9 +7793,9 @@
+@@ -8203,9 +7893,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-riscv64": {
@@ -4524,7 +4718,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "riscv64"
        ],
-@@ -8219,9 +7809,9 @@
+@@ -8219,9 +7909,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-s390x": {
@@ -4537,7 +4731,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "s390x"
        ],
-@@ -8235,9 +7825,9 @@
+@@ -8235,9 +7925,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/linux-x64": {
@@ -4550,7 +4744,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8251,9 +7841,9 @@
+@@ -8251,9 +7941,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/netbsd-arm64": {
@@ -4563,7 +4757,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8267,9 +7857,9 @@
+@@ -8267,9 +7957,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/netbsd-x64": {
@@ -4576,7 +4770,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8283,9 +7873,9 @@
+@@ -8283,9 +7973,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/openbsd-arm64": {
@@ -4589,7 +4783,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8299,9 +7889,9 @@
+@@ -8299,9 +7989,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/openbsd-x64": {
@@ -4602,7 +4796,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8315,9 +7905,9 @@
+@@ -8315,9 +8005,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/openharmony-arm64": {
@@ -4615,7 +4809,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8331,9 +7921,9 @@
+@@ -8331,9 +8021,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/sunos-x64": {
@@ -4628,7 +4822,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8347,9 +7937,9 @@
+@@ -8347,9 +8037,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/win32-arm64": {
@@ -4641,7 +4835,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "arm64"
        ],
-@@ -8363,9 +7953,9 @@
+@@ -8363,9 +8053,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/win32-ia32": {
@@ -4654,7 +4848,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "ia32"
        ],
-@@ -8379,9 +7969,9 @@
+@@ -8379,9 +8069,9 @@
        }
      },
      "node_modules/vite/node_modules/@esbuild/win32-x64": {
@@ -4667,7 +4861,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "cpu": [
          "x64"
        ],
-@@ -8395,9 +7985,9 @@
+@@ -8395,9 +8085,9 @@
        }
      },
      "node_modules/vite/node_modules/esbuild": {
@@ -4680,7 +4874,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "hasInstallScript": true,
        "license": "MIT",
        "bin": {
-@@ -8407,32 +7997,32 @@
+@@ -8407,32 +8097,32 @@
          "node": ">=18"
        },
        "optionalDependencies": {
@@ -4739,7 +4933,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        }
      },
      "node_modules/vitefu": {
-@@ -8455,6 +8045,20 @@
+@@ -8455,6 +8145,20 @@
          }
        }
      },
@@ -4760,7 +4954,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
      "node_modules/which": {
        "version": "5.0.0",
        "resolved": "https://registry.npmjs.org/which/-/which-5.0.0.tgz",
-@@ -8534,9 +8138,9 @@
+@@ -8534,9 +8238,9 @@
        "license": "ISC"
      },
      "node_modules/yaml": {
@@ -4774,7 +4968,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..3047a69410ab0c9f11905f46c10a4dae
        "optional": true,
        "peer": true,
 diff --git a/package.json b/package.json
-index b865ca8daa84453c62fc9e44c770ba1e27c774e7..51b08ac3a9acc831e5e47eeee727446f381b5380 100644
+index b865ca8daa84453c62fc9e44c770ba1e27c774e7..aee9625ece99e743d9c0f3ead656568572bf2ea0 100644
 --- a/package.json
 +++ b/package.json
 @@ -10,9 +10,9 @@
@@ -4790,6 +4984,15 @@ index b865ca8daa84453c62fc9e44c770ba1e27c774e7..51b08ac3a9acc831e5e47eeee727446f
      "typecheck": "npm run typecheck:node && npm run svelte-check",
      "start": "electron-vite preview",
      "dev": "electron-vite dev",
+@@ -38,7 +38,7 @@
+     "node-pty": "^1.1.0",
+     "svelte-sonner": "^1.1.0",
+     "tailwindcss": "^4.2.1",
+-    "tar": "^7.5.11",
++    "tar": "8.1.1",
+     "tippy.js": "^6.3.7"
+   },
+   "devDependencies": {
 diff --git a/svelte.config.mjs b/svelte.config.mjs
 index 1a90ad4fe40af5b4db74a1944d16152fc278c7ac..20f24fc93dcdff0743570f33bde82ec23f495462 100644
 --- a/svelte.config.mjs
