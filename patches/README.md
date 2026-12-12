@@ -1,20 +1,11 @@
-# Applied downstream patches: desktop
+# Desktop patches · Патчи Desktop
 
-Only currently applied maintainer differences from the exact official baseline are included.
-Содержит только текущие применённые нами отличия от указанного официального upstream.
-Mainstream-only commits, rejected proposals and reverted experiments are excluded.
-Коммиты самого mainstream, неприменённые предложения и отменённые эксперименты исключены.
+[Upstream / База](https://github.com/open-webui/desktop/tree/f09e8015f7ffa237f4f1b99177abf42c11cc99bc) · [Snapshot / Снимок](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/tree/7c7baf3959d4b827c6d480e34467e08c9a47a6b7) · [SHA-256](manifest.json)
 
-Official baseline: `f09e8015f7ffa237f4f1b99177abf42c11cc99bc`. Downstream snapshot: `950cf0a11e4c88e63c04ba7f79edf8f7762f702b`.
-Patches are already applied in this fork. Apply `series` only to a clean checkout of that exact baseline.
-В этом форке патчи уже применены. `series` предназначен только для чистого checkout указанной базы.
-Apply the numbered patches in the order listed in `series`. Each row describes one topic.
-Накладывайте патчи в порядке файла `series`. Изменения в общих файлах остаются вместе.
-The manifest records each patch’s exact file list and SHA256.
+Already applied. To reproduce the fork, start from the linked upstream revision and follow [series](series).
+В форке патчи уже применены. Для воспроизведения возьмите указанную базу и соблюдайте порядок [series](series).
 
-Independent managed WebUI/Terminal, isolated per-connection guests, account-bound voice shortcuts, corrected Refresh binding and qualified AVX PTY reuse.
-
-| Order | Patch | Description | Files |
+| № | Patch / Патч | Change / Изменение | Files / Файлы |
 |---:|---|---|---:|
 | 1 | [01-projects.patch](01-projects.patch) | Connect local working directories to WebUI folders, nested projects and recent chats / Связывает рабочие каталоги с папками WebUI, подпапками и чатами. | 3 |
 | 2 | [02-startup-lock.patch](02-startup-lock.patch) | Protect Desktop startup with an optional PIN or password / Защищает запуск Desktop ПИН-кодом или паролем. | 5 |

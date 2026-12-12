@@ -111,14 +111,37 @@ index 0000000000000000000000000000000000000000..c99a0281fd5c6549c0873097965ad7df
 +]
 diff --git a/.avx1/measurements/latest.json b/.avx1/measurements/latest.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..ec7d706c59b1e5ca4e80887250c21aaf1fe686da
+index 0000000000000000000000000000000000000000..913cbc0a98f0c2850a5bd30db2bd27b60077d294
 --- /dev/null
 +++ b/.avx1/measurements/latest.json
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,34 @@
 +{
-+  "scope": "current selected checks; final package and deployment receipts are recorded after CI",
-+  "inference_speedup_percent": null,
-+  "model_required_for_build": false,
++  "version": "0.1.5-avx1.20261212.26",
++  "source": "39e4f9c93a23c4336bded67841c38982de6414ec",
++  "ci": "https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/48934901306",
++  "installer": {
++    "name": "Open-WebUI-AVX1-Setup.exe",
++    "bytes": 132575419,
++    "sha256": "9daa7bc40ca1db3adfdefca9d037f596089d7562454cb70e66e0484f7f5e686d"
++  },
++  "ci_checks": {
++    "node_tests_passed": 55,
++    "project_api": "mocked local origin and subfolder inheritance",
++    "startup_lock": "isolated inspection copy, wrong PIN rejected, correct PIN accepted, changed to password and disabled",
++    "svelte": {
++      "errors": 0,
++      "warnings": 14
++    },
++    "npm_production_audit": {
++      "moderate": 1,
++      "high": 0,
++      "critical": 0
++    }
++  },
++  "local_checks": {
++    "native_pty": "passed on Ivy Bridge",
++    "backend_health": "passed"
++  },
 +  "memory_fixture": {
 +    "input_utf8_bytes": 200000,
 +    "retained_payload_limit_bytes": 1024,

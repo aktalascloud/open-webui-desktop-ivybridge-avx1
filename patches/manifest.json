@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "desktop",
   "upstream": "f09e8015f7ffa237f4f1b99177abf42c11cc99bc",
-  "snapshot_source": "950cf0a11e4c88e63c04ba7f79edf8f7762f702b",
-  "downstream_tree_without_patches": "8c987b8f38c8c3cdb2c80a280a50ce8f0e8f0827",
+  "snapshot_source": "7c7baf3959d4b827c6d480e34467e08c9a47a6b7",
+  "downstream_tree_without_patches": "66cbec028e1d30b3dcbb6428fac517bc95628a4c",
   "groups": [
     {
       "patch": "01-projects.patch",
@@ -221,7 +221,7 @@
         "LICENSE",
         "README.md"
       ],
-      "sha256": "ebdfbc1deb9b912ad0f0349e3beea4a0b560248c1e0c51dbdbb337cf3b343378"
+      "sha256": "4b2c7e9de5556f538cd8f49d42021f7d9ebee9438e0fc2fed5e0275ab49dccaf"
     },
     {
       "patch": "14-fork-records.patch",
@@ -230,7 +230,7 @@
         ".avx1/PATCHES.json",
         ".avx1/measurements/latest.json"
       ],
-      "sha256": "c3af6ea2e9f3ac9998c9a6b20d7273e88f341615b75471f399f1d5a7a4c5939e"
+      "sha256": "be70ad29a916471e5fa0cab9671f5a4bfc5ba9b74727c29ca97a14f3b9802ea7"
     }
   ],
   "files": {
@@ -246,10 +246,10 @@
     "10-electron-packaging.patch": "3a45ca394b90ffa1f4aa0b9170bef9d3a50bf791858261e36a567213349f33b5",
     "11-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
     "12-ci-build.patch": "84857aa743c611e992e85543a1fccb320d85c09100431e06bf6dbf8ee72fd275",
-    "13-project-docs.patch": "ebdfbc1deb9b912ad0f0349e3beea4a0b560248c1e0c51dbdbb337cf3b343378",
-    "14-fork-records.patch": "c3af6ea2e9f3ac9998c9a6b20d7273e88f341615b75471f399f1d5a7a4c5939e",
+    "13-project-docs.patch": "4b2c7e9de5556f538cd8f49d42021f7d9ebee9438e0fc2fed5e0275ab49dccaf",
+    "14-fork-records.patch": "be70ad29a916471e5fa0cab9671f5a4bfc5ba9b74727c29ca97a14f3b9802ea7",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     "series": "392acc37c7b7cb8f79da3f7862413e70703ed29173d2bc3ad935bb47d44f0be7",
-    "README.md": "0e9749981c0bf06bcb584b401f8400e5066decade3ed3b918968932f47c8ad7f"
+    "README.md": "4a7c7292946d7b0f0f4321642b42a9e264d1856137e3bac6ffa6f1cb1ecb6b26"
   }
 }
