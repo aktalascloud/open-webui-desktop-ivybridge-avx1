@@ -98,3 +98,28 @@ test('actual outbound relay never broadcasts local credentials or delivers them 
   assert.equal(canRelayDesktopEvent('query','https://other.invalid',undefined,false),false)
   assert.equal(canRelayDesktopEvent('query','https://other.invalid',undefined,true),true)
 })
+
+test('project requests stay local and inherit the parent working directory without copying other data', async () => {
+  const handlers = {}, replies = [], writes = []
+  const source = fs.readFileSync(new URL('../src/preload/content-preload.ts', import.meta.url), 'utf8')
+  const body = stripTypeScriptTypes(source.replace(/^import .* from 'electron'\r?\n/m, ''))
+  const location = new URL('http://127.0.0.1:8080')
+  const api = async (route, options) => {
+    if (options.body) writes.push(JSON.parse(options.body))
+    const data = route.endsWith('/terminals/') ? [{ id:'machine',url:'http://127.0.0.1:39284' }]
+      : { id:'folder', data:{ terminal_id:'machine',working_directory:'C:/Project',files:['private'] } }
+    return { ok:true, json:async () => data }
+  }
+  new Function('ipcRenderer','contextBridge','window','location','localStorage','fetch',body)(
+    { on:(name,cb)=>{ handlers[name]=cb },sendToHost:(...args)=>replies.push(args) },
+    { exposeInMainWorld(){} },{ addEventListener(){} },location,{getItem:()=> 'fixture'},api)
+  const send = fields => handlers['desktop:projects']({}, {origin:location.origin,key:'1',action:'create',...fields})
+  await send({origin:'https://remote.invalid',name:'remote'})
+  assert.equal(writes.length,0)
+  await send({name:'Project',directory:'C:/Project',terminalUrl:'http://127.0.0.1:39284'})
+  await send({id:'folder',name:'Child'})
+  assert.equal(writes.length,2)
+  assert.deepEqual(writes[0].data,{terminal_id:'machine',working_directory:'C:/Project'})
+  assert.deepEqual(writes[1],{name:'Child',parent_id:'folder',data:writes[0].data})
+  assert.equal(JSON.stringify(replies).includes('fixture'),false)
+})

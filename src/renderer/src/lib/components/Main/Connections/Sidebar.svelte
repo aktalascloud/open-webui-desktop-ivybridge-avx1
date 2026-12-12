@@ -2,6 +2,7 @@
   import { fly, fade } from 'svelte/transition'
   import { appInfo } from '../../../stores'
   import i18n from '../../../i18n'
+  import Projects from './Projects.svelte'
 
   interface Props {
     activeConnectionId: string
@@ -63,7 +64,7 @@
 </script>
 
 <div
-  class="w-[200px] shrink-0 flex flex-col bg-[#f5f5f7] dark:bg-[#0a0a0a] relative"
+  class="w-[236px] shrink-0 flex flex-col bg-[#f5f5f7] dark:bg-[#0a0a0a] relative"
   in:fly={{ x: -200, duration: 200 }}
 >
   <!-- Connections header -->
@@ -396,6 +397,11 @@
         </div>
       </div>
     {/each}
+    {#if activeConnectionId === 'local' && localConn}
+      {#key localConn.url}
+        <Projects origin={localConn.url} />
+      {/key}
+    {/if}
   </div>
 
   <!-- Settings popover -->
