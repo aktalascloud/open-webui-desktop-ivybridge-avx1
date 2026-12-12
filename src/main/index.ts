@@ -26,6 +26,7 @@ import { pathToFileURL } from 'node:url'
 import { readFile, statfs } from 'fs/promises'
 
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import { startupLock } from './startup-lock'
 
 import {
   getLogFilePath,
@@ -985,6 +986,14 @@ if (!gotTheLock) {
 
   app.whenReady().then(async () => {
     CONFIG = await getConfig()
+    let unlockWindow
+    try {
+      unlockWindow = await startupLock(() => mainWindow, (CONFIG.language ?? 'ru-RU').startsWith('ru'))
+    } catch {
+      dialog.showErrorBox('Open WebUI', 'Не удалось прочитать блокировку запуска. / Cannot read the startup lock.')
+      app.quit()
+      return
+    }
     loadSpotlightPosition()
     log.info('Config loaded')
 
@@ -1884,6 +1893,7 @@ if (!gotTheLock) {
     registerShortcuts(CONFIG.globalShortcut, CONFIG.spotlightShortcut, CONFIG.voiceInputShortcut, CONFIG.callShortcut)
 
     createMainWindow(!CONFIG.startMinimized)
+    unlockWindow?.destroy()
     // Show startup logs immediately while the service prepares and becomes ready.
     if (CONFIG?.ollama?.enabled) {
       startOllama((status) => sendToRenderer('status:ollama-setup', status))

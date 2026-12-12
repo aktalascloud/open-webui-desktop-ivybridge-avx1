@@ -8,6 +8,7 @@
   import i18n, { getLanguages, changeLanguage } from '../../../i18n'
   import Switch from '../../common/Switch.svelte'
   import VoiceShortcuts from './VoiceShortcuts.svelte'
+  import StartupLock from './StartupLock.svelte'
 
   let launchAtLogin = $state(false)
   let startMinimized = $state(false)
@@ -408,6 +409,7 @@
     </div>
   </div>
 
+  <StartupLock />
   <VoiceShortcuts />
 
   <!-- Advanced (collapsed by default) -->

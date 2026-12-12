@@ -14,6 +14,7 @@ export default defineConfig({
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'src/preload/index.ts'),
+          unlock: resolve(__dirname, 'src/preload/unlock.ts'),
           'content-preload': resolve(__dirname, 'src/preload/content-preload.ts'),
           'spotlight-preload': resolve(__dirname, 'src/preload/spotlight-preload.ts'),
           'voice-input-preload': resolve(__dirname, 'src/preload/voice-input-preload.ts')

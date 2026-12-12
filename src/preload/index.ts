@@ -34,6 +34,8 @@ const api = {
 
   // App
   getAppInfo: () => ipcRenderer.invoke('app:info'),
+  startupLock: (kind: string, current = '', next = ''): Promise<string> =>
+    ipcRenderer.invoke('lock:settings', kind, current, next),
   isWindowFocused: () => ipcRenderer.invoke('window:isFocused'),
   getVersion: () => ipcRenderer.invoke('get:version'),
   resetApp: () => ipcRenderer.invoke('app:reset'),
