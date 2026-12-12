@@ -649,32 +649,6 @@ index 1909874dd85c98254ebfa8d30fed0bbbe83cf235..d7696feb33b4bc91cdad240d7a183b26
 -  repo: desktop
 +  owner: aktalascloud
 +  repo: open-webui-desktop-ivybridge-avx1
-diff --git a/electron.vite.config.ts b/electron.vite.config.ts
-index 4e10827881beab0c2f4d81183b3cf9ffe52f01e1..41d7925b199f5ff2236059334ca0192a1910bb9e 100644
---- a/electron.vite.config.ts
-+++ b/electron.vite.config.ts
-@@ -14,7 +14,9 @@ export default defineConfig({
-       rollupOptions: {
-         input: {
-           index: resolve(__dirname, 'src/preload/index.ts'),
--          'content-preload': resolve(__dirname, 'src/preload/content-preload.ts')
-+          'content-preload': resolve(__dirname, 'src/preload/content-preload.ts'),
-+          'spotlight-preload': resolve(__dirname, 'src/preload/spotlight-preload.ts'),
-+          'voice-input-preload': resolve(__dirname, 'src/preload/voice-input-preload.ts')
-         }
-       }
-     }
-@@ -23,7 +25,9 @@ export default defineConfig({
-     build: {
-       rollupOptions: {
-         input: {
--          index: resolve(__dirname, 'src/renderer/index.html')
-+          index: resolve(__dirname, 'src/renderer/index.html'),
-+          spotlight: resolve(__dirname, 'src/renderer/spotlight.html'),
-+          'voice-input': resolve(__dirname, 'src/renderer/voice-input.html')
-         }
-       }
-     },
 diff --git a/entitlements.plist b/entitlements.plist
 index 58b5bae39f81555d62f2a542d883050cab972102..e70309abe8f2a6784593d0fd9d2772d0469065b8 100644
 --- a/entitlements.plist

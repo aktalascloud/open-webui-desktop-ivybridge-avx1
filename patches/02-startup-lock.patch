@@ -1,0 +1,258 @@
+diff --git a/electron.vite.config.ts b/electron.vite.config.ts
+index 4e10827881beab0c2f4d81183b3cf9ffe52f01e1..7f4d6429a1222dd9ab108f4c88e01c46caeb6175 100644
+--- a/electron.vite.config.ts
++++ b/electron.vite.config.ts
+@@ -14,7 +14,10 @@ export default defineConfig({
+       rollupOptions: {
+         input: {
+           index: resolve(__dirname, 'src/preload/index.ts'),
+-          'content-preload': resolve(__dirname, 'src/preload/content-preload.ts')
++          unlock: resolve(__dirname, 'src/preload/unlock.ts'),
++          'content-preload': resolve(__dirname, 'src/preload/content-preload.ts'),
++          'spotlight-preload': resolve(__dirname, 'src/preload/spotlight-preload.ts'),
++          'voice-input-preload': resolve(__dirname, 'src/preload/voice-input-preload.ts')
+         }
+       }
+     }
+@@ -23,7 +26,9 @@ export default defineConfig({
+     build: {
+       rollupOptions: {
+         input: {
+-          index: resolve(__dirname, 'src/renderer/index.html')
++          index: resolve(__dirname, 'src/renderer/index.html'),
++          spotlight: resolve(__dirname, 'src/renderer/spotlight.html'),
++          'voice-input': resolve(__dirname, 'src/renderer/voice-input.html')
+         }
+       }
+     },
+diff --git a/src/main/startup-lock.ts b/src/main/startup-lock.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4ddeee573153e7e93d6c69a58dc72f97a87bdb6b
+--- /dev/null
++++ b/src/main/startup-lock.ts
+@@ -0,0 +1,97 @@
++import { BrowserWindow, ipcMain, safeStorage, app } from 'electron'
++import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
++import { promisify } from 'node:util'
++import { readFile, writeFile, rename, unlink } from 'node:fs/promises'
++import { join } from 'node:path'
++
++const derive = promisify(scrypt)
++type RecordData = { kind: 'pin' | 'password'; salt: string; hash: string }
++let record: RecordData | null = null
++let checking = false
++let failures = 0
++let retryAt = 0
++
++async function verify(value: string): Promise<boolean> {
++  if (!record) return true
++  if (Date.now() < retryAt || typeof value !== 'string' || value.length > 256) return false
++  const actual = await derive(value, record.salt, 64) as Buffer
++  if (!timingSafeEqual(actual, Buffer.from(record.hash, 'hex'))) {
++    failures++
++    if (failures >= 5) retryAt = Date.now() + Math.min(60000, 2000 * 2 ** (failures - 5))
++    return false
++  }
++  failures = retryAt = 0
++  return true
++}
++
++export async function startupLock(owner: () => BrowserWindow | null, russian: boolean): Promise<BrowserWindow | null> {
++  const file = join(app.getPath('userData'), 'startup-lock.bin')
++  try {
++    const bytes = await readFile(file)
++    const saved = JSON.parse(safeStorage.decryptString(bytes))
++    if (!['pin', 'password'].includes(saved?.kind) || !/^[a-f0-9]{128}$/.test(saved.hash) ||
++        !/^[a-f0-9]{32}$/.test(saved.salt)) throw new Error('Invalid lock record')
++    record = saved
++  } catch (error) {
++    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
++  }
++  ipcMain.handle('lock:settings', async (event, kind, current, next) => {
++    if (event.sender !== owner()?.webContents || event.senderFrame !== event.sender.mainFrame) return 'denied'
++    if (kind === 'status') return record?.kind ?? 'off'
++    if (checking || !['pin','password','off'].includes(kind)) return 'denied'
++    checking = true
++    try {
++      if (!await verify(current)) return 'denied'
++      if (kind === 'off') {
++        if (record) await unlink(file)
++        record = null
++      } else {
++        if (typeof next !== 'string' || next.length > 256 ||
++            (kind === 'pin' ? !/^\d{4,12}$/.test(next) : next.trim().length < 8)) return 'invalid'
++        if (!safeStorage.isEncryptionAvailable()) return 'error'
++        const salt = randomBytes(16).toString('hex')
++        const hash = (await derive(next, salt, 64) as Buffer).toString('hex')
++        const updated = { kind, salt, hash }
++        await writeFile(file + '.tmp', safeStorage.encryptString(JSON.stringify(updated)), { mode: 0o600 })
++        await rename(file + '.tmp', file)
++        record = updated
++      }
++      return 'saved'
++    } catch { return 'error' } finally { checking = false }
++  })
++  if (!record) return null
++  const gate = new BrowserWindow({
++    width: 410, height: 330, resizable: false, autoHideMenuBar: true, title: 'Open WebUI',
++    backgroundColor: '#151515',
++    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, devTools: false,
++      preload: join(__dirname, '../preload/unlock.js') }
++  })
++  gate.setMenu(null)
++  gate.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
++  gate.webContents.on('will-navigate', event => event.preventDefault())
++  const pin = record.kind === 'pin'
++  const label = pin ? (russian ? 'ПИН-код' : 'PIN') : (russian ? 'Пароль' : 'Password')
++  const html = '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; form-action \'none\'">' +
++    '<style>body{background:#151515;color:white;font:14px system-ui;padding:24px}input,button{box-sizing:border-box;width:100%;border:0;border-radius:10px;padding:12px;margin-top:10px}input{background:#303030;color:white}button{cursor:pointer}p{color:#ffae98}</style>' +
++    '<h2>Open WebUI</h2><form><label>' + label + '<input autofocus required maxlength="256" type="password" autocomplete="off" inputmode="' +
++    (pin ? 'numeric' : 'text') + '"></label><button>' + (russian ? 'Разблокировать' : 'Unlock') +
++    '</button><p role="alert" hidden>' + (russian ? 'Проверьте ввод и повторите позже.' : 'Check your entry and retry shortly.') + '</p></form>'
++  await new Promise<void>((resolve, reject) => {
++    let unlocked = false
++    gate.once('closed', () => { if (!unlocked) app.quit() })
++    ipcMain.handle('lock:unlock', async (event, value) => {
++      if (checking || event.sender !== gate.webContents || event.senderFrame !== event.sender.mainFrame) return false
++      checking = true
++      try {
++        if (!await verify(value)) return false
++        unlocked = true
++        ipcMain.removeHandler('lock:unlock')
++        gate.hide()
++        resolve()
++        return true
++      } finally { checking = false }
++    })
++    gate.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html)).catch(reject)
++  })
++  return gate
++}
+diff --git a/src/preload/unlock.ts b/src/preload/unlock.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..2edb84fcf87d5af740c5c374fc2092e079bf80e0
+--- /dev/null
++++ b/src/preload/unlock.ts
+@@ -0,0 +1,19 @@
++import { ipcRenderer } from 'electron'
++
++window.addEventListener('DOMContentLoaded', () => {
++  const form = document.querySelector('form')!
++  const input = document.querySelector('input')!
++  const button = document.querySelector('button')!
++  form.onsubmit = async event => {
++    event.preventDefault()
++    if (button.disabled) return
++    button.disabled = true
++    const attempt = ipcRenderer.invoke('lock:unlock', input.value)
++    input.value = ''
++    if (!await attempt) {
++      document.querySelector('p')!.hidden = false
++      button.disabled = false
++      input.focus()
++    }
++  }
++})
+diff --git a/src/renderer/src/lib/components/Main/Settings/General.svelte b/src/renderer/src/lib/components/Main/Settings/General.svelte
+index 7292be67fd70606af71599deb5abd1c92143ce79..38b5ca665c840f123ac410ad9dab195c363f8a5f 100644
+--- a/src/renderer/src/lib/components/Main/Settings/General.svelte
++++ b/src/renderer/src/lib/components/Main/Settings/General.svelte
+@@ -7,6 +7,8 @@
+   import { appInfo, config } from '../../../stores'
+   import i18n, { getLanguages, changeLanguage } from '../../../i18n'
+   import Switch from '../../common/Switch.svelte'
++  import VoiceShortcuts from './VoiceShortcuts.svelte'
++  import StartupLock from './StartupLock.svelte'
+ 
+   let launchAtLogin = $state(false)
+   let startMinimized = $state(false)
+@@ -23,7 +25,7 @@
+ 
+   // Language state
+   let languages = $state<{ code: string; title: string }[]>([])
+-  let selectedLanguage = $state('en-US')
++  let selectedLanguage = $state('ru-RU')
+ 
+   onMount(async () => {
+     launchAtLogin = await window.electronAPI.getLaunchAtLogin()
+@@ -42,7 +44,7 @@
+ 
+     // Load languages
+     languages = await getLanguages()
+-    selectedLanguage = cfg?.language ?? localStorage.getItem('locale') ?? 'en-US'
++    selectedLanguage = cfg?.language ?? localStorage.getItem('locale') ?? 'ru-RU'
+   })
+ 
+   const applyThemeClass = (t: string) => {
+@@ -407,6 +409,9 @@
+     </div>
+   </div>
+ 
++  <StartupLock />
++  <VoiceShortcuts />
++
+   <!-- Advanced (collapsed by default) -->
+   <div class="pt-1">
+     <button
+diff --git a/src/renderer/src/lib/components/Main/Settings/StartupLock.svelte b/src/renderer/src/lib/components/Main/Settings/StartupLock.svelte
+new file mode 100644
+index 0000000000000000000000000000000000000000..27f6bf5b07ab11aa7cb7487c91bec7742805a737
+--- /dev/null
++++ b/src/renderer/src/lib/components/Main/Settings/StartupLock.svelte
+@@ -0,0 +1,56 @@
++<script lang="ts">
++  import { onMount } from 'svelte'
++  import i18n from '../../../i18n'
++  let active = $state('')
++  let kind = $state('off')
++  let current = $state('')
++  let next = $state('')
++  let repeat = $state('')
++  let result = $state('')
++  let busy = $state(false)
++  onMount(() => {
++    window.electronAPI.startupLock('status').then(value => { active = kind = value })
++  })
++  async function save() {
++    if (busy) return
++    if (kind !== 'off' && next !== repeat) { result = 'mismatch'; return }
++    busy = true
++    try {
++      result = await window.electronAPI.startupLock(kind, current, next)
++      if (result === 'saved') {
++        active = kind
++        next = repeat = ''
++      }
++    } catch { result = 'error' } finally { current = ''; busy = false }
++  }
++</script>
++
++{#if active}
++  <section class="my-4 flex flex-col gap-2 text-xs">
++    <label class="flex items-center justify-between font-medium">
++      {$i18n.t('lock.title')}
++      <select class="bg-transparent rounded-lg border border-current/20 p-2" bind:value={kind}
++        disabled={busy} onchange={() => { result = ''; current = next = repeat = '' }}>
++        {#each ['off','pin','password'] as option}
++          <option value={option}>{$i18n.t('lock.' + option)}</option>
++        {/each}
++      </select>
++    </label>
++    {#if kind !== 'off' || active !== 'off'}
++      {#if active !== 'off'}
++        <input type="password" maxlength="256" autocomplete="current-password" bind:value={current}
++          placeholder={$i18n.t('lock.current')} class="rounded-lg p-2 bg-black/5 dark:bg-white/10" />
++      {/if}
++      {#if kind !== 'off'}
++        <input type="password" maxlength="256" autocomplete="new-password" bind:value={next}
++          placeholder={$i18n.t('lock.new')} class="rounded-lg p-2 bg-black/5 dark:bg-white/10" />
++        <input type="password" maxlength="256" autocomplete="new-password" bind:value={repeat}
++          placeholder={$i18n.t('lock.repeat')} class="rounded-lg p-2 bg-black/5 dark:bg-white/10" />
++        <span class="opacity-70">{$i18n.t('lock.hint')}</span>
++      {/if}
++      <button type="button" class="self-end rounded-lg bg-black text-white dark:bg-white dark:text-black px-4 py-2"
++        disabled={busy} onclick={save}>{$i18n.t('lock.save')}</button>
++    {/if}
++    {#if result}<span role="status">{$i18n.t('lock.' + result)}</span>{/if}
++  </section>
++{/if}

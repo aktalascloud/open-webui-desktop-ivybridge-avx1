@@ -342,18 +342,47 @@ index 411ab4b04c2b47d50a7952edf63841cfc668b082..d76c62cb58b7e988f083b930fe36f970
 +  "settings.about.openTerminalVersion": "Open Terminal Version"
  }
 diff --git a/src/renderer/src/lib/i18n/locales/en-US/translation.json b/src/renderer/src/lib/i18n/locales/en-US/translation.json
-index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9d6083bc7 100644
+index 874b4233379e6c39091c76cfecee519495b14d79..34f940ef4fa2d0705688e2c5b2e8b511ba2951aa 100644
 --- a/src/renderer/src/lib/i18n/locales/en-US/translation.json
 +++ b/src/renderer/src/lib/i18n/locales/en-US/translation.json
-@@ -1,7 +1,6 @@
+@@ -1,7 +1,35 @@
  {
++  "project.title": "Projects",
++  "project.refresh": "Refresh projects",
++  "project.add": "Add project",
++  "project.new": "New chat",
++  "project.back": "Back",
++  "project.child": "Subfolder",
++  "project.rename": "Rename",
++  "project.bind": "Change working folder",
++  "project.recent": "Recent chats",
++  "project.name": "Folder name",
++  "project.save": "Save",
++  "project.failed": "Check the connection and folder name.",
++  "project.terminal": "Set an ID for the local Open Terminal connection.",
++  "project.shared": "Choose a private folder.",
++  "project.signin": "Sign in to Open WebUI and refresh projects.",
++  "lock.title": "Desktop startup lock",
++  "lock.pin": "PIN",
++  "lock.password": "Password",
++  "lock.off": "Off",
++  "lock.current": "Current PIN or password",
++  "lock.new": "New PIN or password",
++  "lock.repeat": "Confirm new value",
++  "lock.hint": "PIN: 4–12 digits. Password: at least 8 characters. Applies on the next launch.",
++  "lock.save": "Save lock settings",
++  "lock.saved": "Saved",
++  "lock.denied": "Check the current value and retry shortly.",
++  "lock.invalid": "Check the length and format.",
++  "lock.error": "Could not save the lock.",
++  "lock.mismatch": "Entries differ.",
    "app.name": "Open WebUI",
    "app.desktop": "Open WebUI Desktop",
 -
    "common.loading": "Loading…",
    "common.cancel": "Cancel",
    "common.close": "Close",
-@@ -49,13 +48,11 @@
+@@ -49,13 +77,11 @@
    "common.latest": "latest",
    "common.url": "URL",
    "common.processId": "PID",
@@ -367,7 +396,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "setup.install.title": "Install locally.",
    "setup.install.description": "Download and run Open WebUI on this machine.",
    "setup.install.continue": "Continue",
-@@ -66,7 +63,6 @@
+@@ -66,7 +92,6 @@
    "setup.install.installLocation": "Install location",
    "setup.install.installLocationDesc": "Where data, models, and runtimes will be stored",
    "setup.install.changeLocation": "Change",
@@ -375,7 +404,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "error.notEnoughDiskSpace": "Not enough disk space",
    "error.diskSpaceDetail": "At least 5 GB is required. Only {{available}} GB available.",
    "error.installFailedGeneric": "Installation failed. Please check your connection and try again.",
-@@ -79,7 +75,6 @@
+@@ -79,7 +104,6 @@
    "error.pythonInstallFailed": "Python installation failed. Please try again.",
    "error.serverStartFailed": "Open WebUI could not start. Check the logs and try again.",
    "error.serverRestartFailed": "Failed to restart Open WebUI",
@@ -383,7 +412,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "main.openWebUI": "Open WebUI",
    "main.localReady": "Open WebUI is installed on this machine.",
    "main.localDescription": "Install Open WebUI and run AI on your own terms. Connect any model and extend it your way. Yours to keep, wherever you take it.",
-@@ -91,12 +86,9 @@
+@@ -91,12 +115,9 @@
    "main.getStarted.continue": "Continue",
    "main.notEnoughDiskSpace": "Not enough disk space",
    "main.diskSpaceRequired": "At least 5 GB is required. Only {{available}} GB available.",
@@ -396,7 +425,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "logs.llamaCppLogs": "llama.cpp Logs",
    "logs.copyLogs": "Copy logs",
    "logs.terminal": "Terminal",
-@@ -105,12 +97,10 @@
+@@ -105,12 +126,10 @@
    "logs.resize": "Resize terminal",
    "logs.copied": "Copied",
    "logs.copyFailed": "Could not copy output.",
@@ -409,7 +438,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "settings.back": "Back",
    "settings.search": "Search",
    "settings.noMatches": "No matches",
-@@ -119,13 +109,11 @@
+@@ -119,13 +138,11 @@
    "settings.groups.data": "Data",
    "settings.title": "Settings",
    "settings.closeSettings": "Close settings",
@@ -423,7 +452,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "settings.general.launchAtLogin": "Launch at login",
    "settings.general.launchAtLoginDesc": "Open app when you log in",
    "settings.general.startMinimized": "Start minimized to tray",
-@@ -159,7 +147,6 @@
+@@ -159,7 +176,6 @@
    "settings.general.installLocationDesc": "Root directory for Python, models, and runtimes",
    "settings.general.installLocationNote": "Changing this requires reinstalling components",
    "settings.general.valuePlaceholder": "value",
@@ -431,7 +460,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "settings.openwebui.notInstalled": "Not installed",
    "settings.openwebui.notInstalledDesc": "Set up a local Open WebUI server",
    "settings.openwebui.server": "Server",
-@@ -183,7 +170,6 @@
+@@ -183,7 +199,6 @@
    "settings.openwebui.toggleStartOnLaunch": "Toggle start on launch",
    "settings.openwebui.toggleServeOnLocalNetwork": "Toggle serve on local network",
    "settings.openwebui.toggleAutoUpdate": "Toggle auto-update",
@@ -439,7 +468,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "settings.inference.llamaServer": "llama-server",
    "settings.inference.llamaServerDesc": "Local inference runtime powered by llama.cpp",
    "settings.inference.settingUp": "Setting up",
-@@ -216,7 +202,6 @@
+@@ -216,7 +231,6 @@
    "settings.inference.uninstallConfirm": "This will stop llama-server and remove all downloaded binaries. Continue?",
    "settings.inference.notInstalled": "llama.cpp is not installed",
    "settings.inference.notInstalledDesc": "Download and set up llama.cpp for local model inference",
@@ -447,7 +476,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "settings.models.downloadedModels": "Downloaded Models",
    "settings.models.noModels": "No models downloaded yet",
    "settings.models.downloadFromHF": "Download from Hugging Face",
-@@ -231,9 +216,7 @@
+@@ -231,9 +245,7 @@
    "settings.models.openModelsFolder": "Open Models Folder",
    "settings.models.modelsDirectory": "Models Directory",
    "settings.models.modelsHint": "You can also add GGUF files directly to this folder. They'll be auto-detected by llama-server.",
@@ -457,7 +486,7 @@ index 874b4233379e6c39091c76cfecee519495b14d79..d01bd20bca30fb0b76973b121075b3d9
    "settings.about.desktopVersion": "Desktop Version",
    "settings.about.openWebuiVersion": "Open WebUI Version",
    "settings.about.llamaCppVersion": "llama.cpp Version",
-@@ -261,6 +244,94 @@
+@@ -261,6 +273,94 @@
    "settings.about.matrixHasYou": "The Matrix has you...",
    "settings.about.followWhiteRabbit": "Follow the white rabbit.",
    "settings.about.knockKnock": "Knock, knock, {{username}}.",
@@ -1370,11 +1399,40 @@ index a567b0b99d5c7c335bf9d8f7981cbe5a834586d3..e572537ae9f3d582dc7ae8b6e99d6064
  ]
 diff --git a/src/renderer/src/lib/i18n/locales/ru-RU/translation.json b/src/renderer/src/lib/i18n/locales/ru-RU/translation.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..42bfcff65214a8b3a15fb3dbe1a3ad358fe76519
+index 0000000000000000000000000000000000000000..68697c3ad4e0f5d348ac95266d3caa3e7564d716
 --- /dev/null
 +++ b/src/renderer/src/lib/i18n/locales/ru-RU/translation.json
-@@ -0,0 +1,342 @@
+@@ -0,0 +1,371 @@
 +{
++  "project.title": "Проекты",
++  "project.refresh": "Обновить проекты",
++  "project.add": "Добавить проект",
++  "project.new": "Новый чат",
++  "project.back": "Назад",
++  "project.child": "Подпапка",
++  "project.rename": "Переименовать",
++  "project.bind": "Сменить рабочую папку",
++  "project.recent": "Недавние чаты",
++  "project.name": "Имя папки",
++  "project.save": "Сохранить",
++  "project.failed": "Проверьте подключение и имя папки.",
++  "project.terminal": "Задайте ID локальному подключению Open Terminal.",
++  "project.shared": "Выберите личную папку.",
++  "project.signin": "Войдите в Open WebUI и обновите проекты.",
++  "lock.title": "Защита запуска Desktop",
++  "lock.pin": "ПИН-код",
++  "lock.password": "Пароль",
++  "lock.off": "Отключена",
++  "lock.current": "Текущий ПИН-код или пароль",
++  "lock.new": "Новый ПИН-код или пароль",
++  "lock.repeat": "Повторите ввод",
++  "lock.hint": "ПИН-код — 4–12 цифр. Пароль — от 8 символов. Вступит в силу при следующем запуске.",
++  "lock.save": "Сохранить защиту",
++  "lock.saved": "Сохранено",
++  "lock.denied": "Проверьте текущий код и повторите позже.",
++  "lock.invalid": "Проверьте длину и формат.",
++  "lock.error": "Не удалось сохранить защиту.",
++  "lock.mismatch": "Введённые значения отличаются.",
 +  "app.name": "Open WebUI",
 +  "app.desktop": "Open WebUI Desktop",
 +  "common.loading": "Загрузка…",
