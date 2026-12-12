@@ -1,23 +1,25 @@
-# Open WebUI Desktop for Ivy Bridge · AVX1
+# Open WebUI Desktop · Windows x64 / AVX1
 
-[Русский](#русский) · [Release / Скачать](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/latest) · [Guide / Документация](patches/README.md) · [Evidence / Данные](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/blob/68d238235482f8d3afa2ca9ef7315dd090dbd27d/.avx1/measurements/latest.json) · [Upstream](https://github.com/open-webui/desktop)
-
-A Windows desktop client for Open WebUI on Ivy Bridge. Connect to independent WebUI and Terminal services, with per-connection isolation, voice shortcuts and a localized interface.
-
-**Quick start.** Run the Windows setup EXE. For source builds, use `Build.cmd status` and `Build.cmd build` with Python 3.12+, Git and GitHub CLI. [Applied patches](patches/README.md).
-
-**Projects.** Open the local connection, choose Projects → Add project and pick a working directory. Subfolders inherit the directory on creation. Use Settings → General to set a startup PIN or password. This protects the Desktop window on a fresh launch. The independent browser and Terminal services use their own authentication.
-
-**Evidence.** The synthetic OutputBuffer check kept 1,024 bytes out of a 200,000-byte UTF-8 fixture without invalid replacement characters. The Windows release also documents its qualified AVX PTY binary and reconnect checks.
+[Скачать EXE · Download EXE](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/latest/download/Open-WebUI-AVX1-Setup.exe) · [Русский](#русский) · [English](#english) · [Патчи · Patches](patches/README.md) · [Upstream](https://github.com/open-webui/desktop)
 
 ## Русский
 
-Настольный Windows-клиент Open WebUI для Ivy Bridge. Подключается к отдельным сервисам WebUI и Terminal. Есть изоляция подключений, голосовые сочетания и русский интерфейс.
+Форк Open WebUI Desktop для Windows x64. Нативный модуль терминала проверен на Intel Ivy Bridge с AVX1. WebUI и Open Terminal могут работать независимо от Desktop.
 
-**Запуск.** Запустите установщик Windows. Для сборки из исходников выполните `Build.cmd status` и `Build.cmd build` с Python 3.12+, Git и GitHub CLI. [Патчи](patches/README.md).
+1. Запустите `Open-WebUI-AVX1-Setup.exe` и войдите в локальный WebUI.
+2. В разделе **Проекты → Добавить проект** выберите рабочий каталог. Подпапки наследуют его при создании. Из проекта можно начать чат или открыть недавний.
+3. При желании задайте ПИН-код или пароль в **Настройки → Основные → Защита запуска Desktop**. Блокировка действует при новом запуске приложения. У браузера и Terminal своя авторизация.
 
-**Проекты.** Откройте локальное подключение, выберите «Проекты → Добавить проект» и укажите рабочую папку. Подпапки наследуют её при создании. В разделе «Настройки → Основные» можно задать ПИН-код или пароль. Защита срабатывает при новом запуске Desktop. У браузера и Terminal своя авторизация.
+## English
 
-**Проверка.** В синтетической проверке OutputBuffer из входных 200 000 байт UTF-8 сохранилось 1 024 байта без невалидных символов замены. В выпуске описаны проверенная AVX-сборка PTY и тесты повторного подключения.
+A Windows x64 fork of Open WebUI Desktop. The native terminal module was tested on Intel Ivy Bridge with AVX1. WebUI and Open Terminal can run independently of Desktop.
 
-[All projects / Все проекты](https://github.com/aktalascloud)
+1. Run `Open-WebUI-AVX1-Setup.exe` and sign in to your local WebUI.
+2. Choose **Projects → Add project** and select a working directory. Subfolders inherit it at creation. Start a chat or reopen a recent conversation from the project.
+3. Optionally set a PIN or password in **Settings → General → Desktop startup lock**. The lock applies on a fresh app launch. Browser and Terminal access use separate authentication.
+
+## Проверки · Verification
+
+[Релиз и SHA-256 · Release and SHA-256](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/latest) · [Результаты · Results](.avx1/measurements/latest.json) · [Windows CI](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/48934901306)
+
+**Сборка · Build** — Python 3.12+, Git, GitHub CLI · `Build.cmd status` → `Build.cmd build`
