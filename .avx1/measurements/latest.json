@@ -1,14 +1,14 @@
 {
-  "version": "0.1.5-avx1.20261212.26",
-  "source": "39e4f9c93a23c4336bded67841c38982de6414ec",
-  "ci": "https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/48934901306",
+  "version": "0.1.5-avx1.20261214.27",
+  "source": "14ee498363cf470ebb089a267aeb2db2afaafadc",
+  "ci": "https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/49256904166",
   "installer": {
     "name": "Open-WebUI-AVX1-Setup.exe",
-    "bytes": 132575419,
-    "sha256": "9daa7bc40ca1db3adfdefca9d037f596089d7562454cb70e66e0484f7f5e686d"
+    "bytes": 132575445,
+    "sha256": "ce51fa6efcd8f7c85f060787bd0e5854b94017210effe31f4d6ea7c37926b171"
   },
   "ci_checks": {
-    "node_tests_passed": 55,
+    "node_tests_passed": 56,
     "project_api": "mocked local origin and subfolder inheritance",
     "startup_lock": "isolated inspection copy, wrong PIN rejected, correct PIN accepted, changed to password and disabled",
     "svelte": {
@@ -19,11 +19,14 @@
       "moderate": 1,
       "high": 0,
       "critical": 0
-    }
+    },
+    "python_download": "Windows x64 URL and digest, cache hit, corrupt cache replacement, truncated or invalid body rejected"
   },
   "local_checks": {
     "native_pty": "passed on Ivy Bridge",
-    "backend_health": "passed"
+    "python": "3.12.16",
+    "archive_sha256": "590dfcbe3a34c07301e6332e13e2188b98655cd072b08afa45a7998dc4c22bc5",
+    "terminal": "0.17.20 installed in a temporary runtime with the verified archive and uv, pip check and CLI import passed"
   },
   "memory_fixture": {
     "input_utf8_bytes": 200000,

@@ -20,6 +20,6 @@ A Windows x64 fork of Open WebUI Desktop. The native terminal module was tested 
 
 ## Проверки · Verification
 
-[Релиз и SHA-256 · Release and SHA-256](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/latest) · [Результаты · Results](.avx1/measurements/latest.json) · [Windows CI](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/48934901306)
+[Релиз и SHA-256 · Release and SHA-256](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/latest) · [Результаты · Results](.avx1/measurements/latest.json) · [Windows CI](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/49256904166)
 
 **Сборка · Build** — Python 3.12+, Git, GitHub CLI · `Build.cmd status` → `Build.cmd build`
