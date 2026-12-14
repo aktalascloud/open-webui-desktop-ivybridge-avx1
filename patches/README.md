@@ -1,6 +1,6 @@
 # Desktop patches · Патчи Desktop
 
-[Upstream / База](https://github.com/open-webui/desktop/tree/f09e8015f7ffa237f4f1b99177abf42c11cc99bc) · [Snapshot / Снимок](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/tree/535b36c7e3ffc52cf566117877b9ddcd0a648180) · [SHA-256](manifest.json)
+[Upstream / База](https://github.com/open-webui/desktop/tree/f09e8015f7ffa237f4f1b99177abf42c11cc99bc) · [Snapshot / Снимок](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/tree/c985eddc2a4bdbb1d211d29a1c35f5e2db6c1b46) · [SHA-256](manifest.json)
 
 Already applied. To reproduce the fork, start from the linked upstream revision and follow [series](series).
 В форке патчи уже применены. Для воспроизведения возьмите указанную базу и соблюдайте порядок [series](series).

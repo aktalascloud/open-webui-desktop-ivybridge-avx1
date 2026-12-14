@@ -1398,7 +1398,7 @@ index be3f7b28e564e7dd05eaf59d64adba1a4065ac0e..1468d07c88d6a48dae9360ed0094955b
 +For more information on this, and how to apply and follow the GNU AGPL, see
 +<https://www.gnu.org/licenses/>.
 diff --git a/README.md b/README.md
-index 1972384b48d4037e6f52a67d9d27ac006dd95a32..8ba0fc2c62dbbc60c35be3ec51e6844ee880897d 100644
+index 1972384b48d4037e6f52a67d9d27ac006dd95a32..e61c9d6fb0acea0628d3d92d9129907ac9bcb699 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,58 +1,25 @@
@@ -1440,7 +1440,7 @@ index 1972384b48d4037e6f52a67d9d27ac006dd95a32..8ba0fc2c62dbbc60c35be3ec51e6844e
 +## Проверки · Verification
  
 -Enable **Automatic desktop updates** in **Settings → About** to update on quit.
-+[Релиз и SHA-256 · Release and SHA-256](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/latest) · [Результаты · Results](.avx1/measurements/latest.json) · [Windows CI](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/48934901306)
++[Релиз и SHA-256 · Release and SHA-256](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/latest) · [Результаты · Results](.avx1/measurements/latest.json) · [Windows CI](https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/actions/runs/49256904166)
  
 -## How It Works
 -
