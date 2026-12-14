@@ -188,15 +188,18 @@ const getArchString = () => {
 
 const pythonBuildPin = () => JSON.parse(fs.readFileSync(app.isPackaged ? path.join(process.resourcesPath, 'avx1-toolchains.json') : path.join(app.getAppPath(), '.avx1/toolchains.json'), 'utf8')).python
 
-const generateDownloadUrl = () => {
-  if (os.platform() === 'win32' && os.arch() === 'x64') return pythonBuildPin().url
+const pythonDownload = (): { url: string; sha256: string } => {
+  if (os.platform() === 'win32' && os.arch() === 'x64') return pythonBuildPin()
   const baseUrl = 'https://github.com/astral-sh/python-build-standalone/releases/download'
   const releaseDate = '20260310'
   const pythonVersion = '3.12.13'
   const archString = getArchString()
   const platformString = getPlatformString()
   const filename = `cpython-${pythonVersion}+${releaseDate}-${archString}-${platformString}-install_only.tar.gz`
-  return `${baseUrl}/${releaseDate}/${filename}`
+  return {
+    url: `${baseUrl}/${releaseDate}/${filename}`,
+    sha256: pythonChecksums[`${archString}-${platformString}`]
+  }
 }
 
 export const verifyFileChecksum = async (filename: string, sha256: string): Promise<void> => {
@@ -272,14 +275,11 @@ const pythonChecksums: Record<string, string> = {
   'aarch64-pc-windows-msvc': '23a9d18ad7d62e8470f6dfbf3e3ddc8c6a343ec8a07bad0197689f96f024a98f',
   'aarch64-unknown-linux-gnu': '872bb2d9959bbcba411af08fa57423d586b779c21c7de70890f99e1c59036efc',
   'x86_64-apple-darwin': '09d7bfb7e2684d746e2d44bd800becfd07c4c672de907340d279409a8bca2d8b',
-  'x86_64-pc-windows-msvc': 'b9f9d17a11944c13a3a2798c8b48ec861b2f10710dc345094f567beed4271427',
   'x86_64-unknown-linux-gnu': 'eddc8bf40c7fca5032acd5de4b89e748e17b16cf61918320a0506c7e450a8df3'
 }
 
-const downloadPython = async (onProgress = null, signal?: AbortSignal) => {
-  const url = generateDownloadUrl()
+const downloadPython = async ({ url, sha256: checksum }, onProgress = null, signal?: AbortSignal) => {
   const downloadPath = getPythonDownloadPath()
-  const checksum = pythonChecksums[`${getArchString()}-${getPlatformString()}`]
 
   log.info(`Detected system: ${os.platform()} ${os.arch()}`)
   log.info(`Download path: ${downloadPath}`)
@@ -304,28 +304,10 @@ const downloadPython = async (onProgress = null, signal?: AbortSignal) => {
   }
 }
 
-const checkInternet = async () => {
-  try {
-    await fetch('https://api.openwebui.com', { method: 'GET' })
-    return true
-  } catch {
-    return false
-  }
-}
-
 export const installPython = async (installationDir?: string, onStatus?: (status: string) => void, signal?: AbortSignal): Promise<boolean> => {
-  const pythonDownloadPath = getPythonDownloadPath()
-  const runtimePin = process.platform === 'win32' && process.arch === 'x64' ? pythonBuildPin() : null
-  if (runtimePin && fs.existsSync(pythonDownloadPath) && crypto.createHash('sha256').update(fs.readFileSync(pythonDownloadPath)).digest('hex') !== runtimePin.sha256) fs.unlinkSync(pythonDownloadPath)
-  if (!fs.existsSync(pythonDownloadPath)) {
-    if (!(await checkInternet())) {
-      throw new Error(
-        'An active internet connection is required. Please connect to the internet and try again.'
-      )
-    }
-  }
+  const runtime = pythonDownload()
   let lastReportedPct = -1
-  await downloadPython((progress, downloaded, total) => {
+  const pythonDownloadPath = await downloadPython(runtime, (progress, downloaded, total) => {
     const pct = Math.floor(progress)
     if (pct === lastReportedPct) return
     lastReportedPct = pct
@@ -339,13 +321,13 @@ export const installPython = async (installationDir?: string, onStatus?: (status
     return false
   }
 
-  if (runtimePin && crypto.createHash('sha256').update(fs.readFileSync(pythonDownloadPath)).digest('hex') !== runtimePin.sha256) throw new Error('Контрольная сумма Python не совпала. Установка отменена.')
   installationDir = installationDir || getPythonInstallationDir()
   log.info(installationDir, pythonDownloadPath)
 
   try {
     signal?.throwIfAborted()
     onStatus?.('Extracting Python…')
+    await verifyFileChecksum(pythonDownloadPath, runtime.sha256)
     const installBase = getInstallDir()
     await tar.x({ cwd: installBase, file: pythonDownloadPath })
   } catch (error) {
