@@ -49,7 +49,7 @@ index 0000000000000000000000000000000000000000..81cd1e22f117a086b3819069fe8ff256
 +    subprocess.run([str(manager), pins["platform"], pins["build_tools"], pins["ndk"]], check=True)
 diff --git a/.avx1/build.py b/.avx1/build.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..eea728894f8ff96feaf046f2675aa8d07635e45e
+index 0000000000000000000000000000000000000000..2fc545c5cb920d0fa8fbf82263476fc9f736b561
 --- /dev/null
 +++ b/.avx1/build.py
 @@ -0,0 +1,262 @@
@@ -165,7 +165,7 @@ index 0000000000000000000000000000000000000000..eea728894f8ff96feaf046f2675aa8d0
 +        ROOT/'.avx1/voice-input-ipc.test.mjs', ROOT/'.avx1/voice-input-recorder.test.mjs',
 +        ROOT/'.avx1/open-terminal-lifecycle.test.mjs', ROOT/'.avx1/terminal-dock.test.mjs',
 +        ROOT/'.avx1/desktop-update-policy.test.mjs', ROOT/'.avx1/package-policy.test.mjs',
-+        ROOT/'.avx1/packaged-launch.test.cjs', env=environment)
++        ROOT/'.avx1/python-download.test.mjs', ROOT/'.avx1/packaged-launch.test.cjs', env=environment)
 +    run("npm", "audit", "--omit=dev", "--audit-level=high", env=environment)
 +    run("npm", "run", "build", env=environment)
 +    original=json.loads((ROOT/'package.json').read_text('utf-8'))['version']
@@ -485,21 +485,6 @@ index 0000000000000000000000000000000000000000..47c838c134e28d50bc0af648203721f1
 +
 +if __name__ == '__main__':
 +    unittest.main()
-diff --git a/.avx1/toolchains.json b/.avx1/toolchains.json
-new file mode 100644
-index 0000000000000000000000000000000000000000..f79f33cf73dde4bf070341f0575ce46a03f2358d
---- /dev/null
-+++ b/.avx1/toolchains.json
-@@ -0,0 +1,9 @@
-+{
-+  "python": {
-+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.12.15%2B20261021-x86_64-pc-windows-msvc-install_only.tar.gz",
-+    "sha256": "be7f14464d1d66f84429ad27e01f6d1482963afff64a2fb5256b2a51c7b5d398",
-+    "source": "https://github.com/astral-sh/python-build-standalone",
-+    "asset": "cpython-3.12.15+20261021-x86_64-pc-windows-msvc-install_only.tar.gz"
-+  },
-+  "flutter_sha": "abaf9c523780a608bd46686fd5e53740a07077f8"
-+}
 diff --git a/.gitattributes b/.gitattributes
 new file mode 100644
 index 0000000000000000000000000000000000000000..7a3bfaee6e584eab99fbc48ba372a01202b247ce

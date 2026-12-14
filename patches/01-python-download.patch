@@ -1,0 +1,389 @@
+diff --git a/.avx1/python-download.test.mjs b/.avx1/python-download.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..418e71424d4e097276c0a314a627359caa4931b4
+--- /dev/null
++++ b/.avx1/python-download.test.mjs
+@@ -0,0 +1,48 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import fs from 'node:fs'
++import os from 'node:os'
++import path from 'node:path'
++import crypto from 'node:crypto'
++import { Readable, Transform } from 'node:stream'
++import { pipeline } from 'node:stream/promises'
++import { stripTypeScriptTypes } from 'node:module'
++import { fileURLToPath } from 'node:url'
++
++test('Windows Desktop uses the same pinned Python for cache, network and extraction', async t => {
++  const root = fileURLToPath(new URL('../', import.meta.url))
++  const source = fs.readFileSync(path.join(root, 'src/main/utils/index.ts'), 'utf8')
++  const body = stripTypeScriptTypes(source.slice(source.indexOf('const getPlatformString'), source.indexOf('export const installPython =')).replace(/^export /gm, ''))
++  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'desktop-python-'))
++  t.after(() => fs.rmSync(directory, {recursive:true,force:true}))
++  const fixture = Buffer.from('verified archive')
++  const pin = JSON.parse(fs.readFileSync(path.join(root, '.avx1/toolchains.json'))).python
++  let calls = 0
++  let bytes = fixture
++  const download = async url => {
++    assert.equal(url, pin.url)
++    calls++
++    return new Response(bytes)
++  }
++  const runtime = new Function('app','os','path','fs','crypto','Readable','Transform','pipeline','fetch','getUserDataPath','log',
++    body + '\nreturn { pythonDownload, downloadPython, verifyFileChecksum }')(
++    {isPackaged:false,getAppPath:()=>root}, {platform:()=> 'win32',arch:()=> 'x64'}, path, fs, crypto,
++    Readable, Transform, pipeline, download, () => directory, {info(){},error(){}})
++  assert.deepEqual(runtime.pythonDownload(), pin)
++  assert.equal(decodeURIComponent(new URL(pin.url).pathname.split('/').pop()), pin.asset)
++  if (process.env.OWUI_TEST_PYTHON_ARCHIVE) {
++    await runtime.verifyFileChecksum(process.env.OWUI_TEST_PYTHON_ARCHIVE, pin.sha256)
++  }
++  const mock = {...pin,sha256:crypto.createHash('sha256').update(fixture).digest('hex')}
++  const cached = await runtime.downloadPython(mock)
++  assert.equal(await runtime.downloadPython(mock), cached)
++  assert.equal(calls,1)
++  fs.writeFileSync(cached,'damaged')
++  await runtime.downloadPython(mock)
++  assert.equal(calls,2)
++  await runtime.verifyFileChecksum(cached, mock.sha256)
++  fs.unlinkSync(cached)
++  bytes = Buffer.from('bad response')
++  await assert.rejects(runtime.downloadPython(mock), /checksum mismatch/)
++  assert.deepEqual(fs.readdirSync(directory),[])
++})
+diff --git a/.avx1/toolchains.json b/.avx1/toolchains.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..abdce2f788dcb1c2ea51ec999d5df7368ff420f1
+--- /dev/null
++++ b/.avx1/toolchains.json
+@@ -0,0 +1,9 @@
++{
++  "python": {
++    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.12.16%2B20261026-x86_64-pc-windows-msvc-install_only.tar.gz",
++    "sha256": "590dfcbe3a34c07301e6332e13e2188b98655cd072b08afa45a7998dc4c22bc5",
++    "source": "https://github.com/astral-sh/python-build-standalone",
++    "asset": "cpython-3.12.16+20261026-x86_64-pc-windows-msvc-install_only.tar.gz"
++  },
++  "flutter_sha": "abaf9c523780a608bd46686fd5e53740a07077f8"
++}
+diff --git a/src/main/utils/index.ts b/src/main/utils/index.ts
+index f2f594a62c5570a1ad525d1195bd34eb77f14172..39983ff4756c98dd7add56af8df71f8b53c9b929 100644
+--- a/src/main/utils/index.ts
++++ b/src/main/utils/index.ts
+@@ -1,5 +1,4 @@
+ // @ts-nocheck
+-
+ import * as fs from 'fs'
+ import * as os from 'os'
+ import * as path from 'path'
+@@ -133,7 +132,7 @@ export const getSecretKey = (keyPath?: string, key?: string): string => {
+ 
+ // ─── Port Utils ─────────────────────────────────────────
+ 
+-const portInUse = async (port: number, host: string): Promise<boolean> => {
++export const portInUse = async (port: number, host: string): Promise<boolean> => {
+   return new Promise((resolve, reject) => {
+     // Probe the bind address; connecting to 0.0.0.0 fails on Windows even for occupied ports.
+     const server = net.createServer((socket) => socket.destroy())
+@@ -187,14 +186,20 @@ const getArchString = () => {
+   return archMap[os.arch()] || 'x86_64'
+ }
+ 
+-const generateDownloadUrl = () => {
++const pythonBuildPin = () => JSON.parse(fs.readFileSync(app.isPackaged ? path.join(process.resourcesPath, 'avx1-toolchains.json') : path.join(app.getAppPath(), '.avx1/toolchains.json'), 'utf8')).python
++
++const pythonDownload = (): { url: string; sha256: string } => {
++  if (os.platform() === 'win32' && os.arch() === 'x64') return pythonBuildPin()
+   const baseUrl = 'https://github.com/astral-sh/python-build-standalone/releases/download'
+   const releaseDate = '20260310'
+   const pythonVersion = '3.12.13'
+   const archString = getArchString()
+   const platformString = getPlatformString()
+   const filename = `cpython-${pythonVersion}+${releaseDate}-${archString}-${platformString}-install_only.tar.gz`
+-  return `${baseUrl}/${releaseDate}/${filename}`
++  return {
++    url: `${baseUrl}/${releaseDate}/${filename}`,
++    sha256: pythonChecksums[`${archString}-${platformString}`]
++  }
+ }
+ 
+ export const verifyFileChecksum = async (filename: string, sha256: string): Promise<void> => {
+@@ -270,14 +275,11 @@ const pythonChecksums: Record<string, string> = {
+   'aarch64-pc-windows-msvc': '23a9d18ad7d62e8470f6dfbf3e3ddc8c6a343ec8a07bad0197689f96f024a98f',
+   'aarch64-unknown-linux-gnu': '872bb2d9959bbcba411af08fa57423d586b779c21c7de70890f99e1c59036efc',
+   'x86_64-apple-darwin': '09d7bfb7e2684d746e2d44bd800becfd07c4c672de907340d279409a8bca2d8b',
+-  'x86_64-pc-windows-msvc': 'b9f9d17a11944c13a3a2798c8b48ec861b2f10710dc345094f567beed4271427',
+   'x86_64-unknown-linux-gnu': 'eddc8bf40c7fca5032acd5de4b89e748e17b16cf61918320a0506c7e450a8df3'
+ }
+ 
+-const downloadPython = async (onProgress = null, signal?: AbortSignal) => {
+-  const url = generateDownloadUrl()
++const downloadPython = async ({ url, sha256: checksum }, onProgress = null, signal?: AbortSignal) => {
+   const downloadPath = getPythonDownloadPath()
+-  const checksum = pythonChecksums[`${getArchString()}-${getPlatformString()}`]
+ 
+   log.info(`Detected system: ${os.platform()} ${os.arch()}`)
+   log.info(`Download path: ${downloadPath}`)
+@@ -302,26 +304,10 @@ const downloadPython = async (onProgress = null, signal?: AbortSignal) => {
+   }
+ }
+ 
+-const checkInternet = async () => {
+-  try {
+-    await fetch('https://api.openwebui.com', { method: 'GET' })
+-    return true
+-  } catch {
+-    return false
+-  }
+-}
+-
+ export const installPython = async (installationDir?: string, onStatus?: (status: string) => void, signal?: AbortSignal): Promise<boolean> => {
+-  const pythonDownloadPath = getPythonDownloadPath()
+-  if (!fs.existsSync(pythonDownloadPath)) {
+-    if (!(await checkInternet())) {
+-      throw new Error(
+-        'An active internet connection is required. Please connect to the internet and try again.'
+-      )
+-    }
+-  }
++  const runtime = pythonDownload()
+   let lastReportedPct = -1
+-  await downloadPython((progress, downloaded, total) => {
++  const pythonDownloadPath = await downloadPython(runtime, (progress, downloaded, total) => {
+     const pct = Math.floor(progress)
+     if (pct === lastReportedPct) return
+     lastReportedPct = pct
+@@ -341,6 +327,7 @@ export const installPython = async (installationDir?: string, onStatus?: (status
+   try {
+     signal?.throwIfAborted()
+     onStatus?.('Extracting Python…')
++    await verifyFileChecksum(pythonDownloadPath, runtime.sha256)
+     const installBase = getInstallDir()
+     await tar.x({ cwd: installBase, file: pythonDownloadPath })
+   } catch (error) {
+@@ -420,7 +407,7 @@ export const getProcessEnv = (extra: Record<string, string> = {}): Record<string
+     value !== undefined && !/^(LD_PRELOAD|LD_AUDIT|DYLD_INSERT_LIBRARIES|DYLD_LIBRARY_PATH|DYLD_FRAMEWORK_PATH|DYLD_FORCE_FLAT_NAMESPACE|NODE_OPTIONS|NODE_PATH|ELECTRON_RUN_AS_NODE|ELECTRON_NO_ASAR|PYTHONINSPECT|PYTHONSTARTUP|PYTHONHOME)$/i.test(key)
+   ))
+ 
+-const pythonEnv = (extra: Record<string, string> = {}): Record<string, string> => {
++export const pythonEnv = (extra: Record<string, string> = {}): Record<string, string> => {
+   const base = getProcessEnv(extra)
+ 
+   if (process.platform === 'win32') {
+@@ -490,12 +477,49 @@ export const uninstallPython = (installationDir?: string): boolean => {
+ 
+ // ─── Package Management ─────────────────────────────────
+ 
++const installForkPackage = async (packageName: string, version?: string, onStatus?: (status: string) => void, signal?: AbortSignal): Promise<boolean> => {
++  signal?.throwIfAborted()
++  const project = packageName === 'open-webui' ? 'webui' : 'terminal'
++  const config = await getConfig()
++  const root = getInstallDir()
++  let interpreter = getPythonPath()
++  let script = app.isPackaged ? path.join(process.resourcesPath, 'fork_backend.py') : path.join(app.getAppPath(), '.avx1/fork_backend.py')
++  let argumentsList = ['-I', '-X', 'utf8', script, '--project', project, '--python', interpreter]
++  if (config.localServer?.managedBackend === true) {
++    script = path.join(root, 'maintenance/scripts/desktop_backend_update.py')
++    const receipt = path.join(root, 'maintenance/state/self-test.json')
++    if (!fs.existsSync(script) || !fs.existsSync(receipt)) throw new Error('Не найден контроллер управляемого backend. Используйте штатный запуск проекта.')
++    interpreter = JSON.parse(fs.readFileSync(receipt, 'utf8')).python
++    if (typeof interpreter !== 'string' || !fs.existsSync(interpreter)) throw new Error('Не найдена независимая среда контроллера обновлений.')
++    argumentsList = ['-X', 'utf8', '-B', script, '--project', project]
++  }
++  if (version) argumentsList.push('--tag', version)
++  onStatus?.('Установка проверенной оптимизированной сборки форка…')
++  const childEnvironment = pythonEnv()
++  delete childEnvironment.PYTHONHOME
++  delete childEnvironment.PYTHONPATH
++  return new Promise((resolve, reject) => {
++    const child = execFile(interpreter, argumentsList, { env: childEnvironment, windowsHide: true, maxBuffer: 16 * 1024 * 1024 })
++    let lastLine = ''
++    const status = (data: Buffer) => { const line = data.toString().trim(); if (line) { lastLine = line.split('\n').at(-1) || line; onStatus?.(lastLine) } }
++    child.stdout?.on('data', status)
++    child.stderr?.on('data', status)
++    child.on('error', reject)
++    child.on('exit', (code) => code === 0 ? resolve(true) : reject(new Error(lastLine || 'Не удалось установить сборку форка. Рабочая версия сохранена.')))
++  })
++}
++
+ let packageInstall: Promise<boolean> | undefined
+ const getIncompleteInstallPath = () => path.join(getPythonInstallationDir(), '.install-incomplete')
+ 
+ export const installPackage = (packageName: string, version?: string, onStatus?: (status: string) => void, signal?: AbortSignal): Promise<boolean> => {
+   if (packageInstall) return Promise.reject(new Error('A package installation is already in progress'))
+   if (webuiService.info.pid !== null) return Promise.reject(new Error('Stop Open WebUI before updating packages'))
++  if (packageName === 'open-webui' || packageName === 'open-terminal') {
++    packageInstall = installForkPackage(packageName, version, onStatus, signal)
++      .finally(() => { packageInstall = undefined })
++    return packageInstall
++  }
+   const marker = getIncompleteInstallPath()
+   const repair = fs.existsSync(marker)
+   packageInstall = new Promise<boolean>((resolve, reject) => {
+@@ -513,6 +537,8 @@ export const installPackage = (packageName: string, version?: string, onStatus?:
+         'uv',
+         'pip',
+         'install',
++        '--python',
++        pythonPath,
+         ...(repair ? ['--reinstall'] : []),
+         ...(version ? [`${packageName}==${version}`] : [packageName, '-U'])
+       ],
+@@ -582,7 +608,7 @@ export const isPackageInstalled = (packageName: string): boolean => {
+   const pythonPath = getPythonPath()
+   if (!fs.existsSync(pythonPath)) return false
+   try {
+-    const info = execFileSync(pythonPath, ['-m', 'uv', 'pip', 'show', packageName], {
++    const info = execFileSync(pythonPath, ['-m', 'uv', 'pip', 'show', '--python', pythonPath, packageName], {
+       encoding: 'utf-8',
+       env: pythonEnv()
+     })
+@@ -596,7 +622,7 @@ export const getPackageVersion = (packageName: string): string | null => {
+   const pythonPath = getPythonPath()
+   if (!fs.existsSync(pythonPath)) return null
+   try {
+-    const info = execFileSync(pythonPath, ['-m', 'uv', 'pip', 'show', packageName], {
++    const info = execFileSync(pythonPath, ['-m', 'uv', 'pip', 'show', '--python', pythonPath, packageName], {
+       encoding: 'utf-8',
+       env: pythonEnv()
+     })
+@@ -635,6 +661,22 @@ export const startServer = (onStatus?: (status: string) => void) => webuiService
+   await packageInstall
+   signal.throwIfAborted()
+   const config = await getConfig()
++  if (config.localServer?.managedBackend === true) {
++    // Preserve the qualified ASAR compatibility identifier on the real external path.
++    log.info('CODE_MANAGED_BACKEND_V1: observing independently managed backend')
++    const url = `http://127.0.0.1:${config.localServer?.port ?? 8080}`
++    return {
++      external: true as const, url,
++      ready: async (signal: AbortSignal) => {
++        const response = await electronNet.fetch(`${url}/health`, {
++          signal: AbortSignal.any([signal, AbortSignal.timeout(5000)])
++        })
++        if (!response.ok || (await response.json())?.status !== true) {
++          throw new Error('Managed backend is unavailable. Start it using the project launcher.')
++        }
++      }
++    }
++  }
+   const configEnvVars = config.envVars ?? {}
+   const expose = config.localServer?.serveOnLocalNetwork ?? false
+   const port = config.localServer?.port
+@@ -659,7 +701,7 @@ export const startServer = (onStatus?: (status: string) => void) => webuiService
+     throw new Error(`Python executable not found at: ${pythonPath}`)
+   }
+ 
+-  const commandArgs = ['-m', 'uv', 'run', 'open-webui', 'serve', '--host', host]
++  const commandArgs = ['-c', 'from open_webui import app; app()', 'serve', '--host', host]
+   const dataDir = getOpenWebUIDataPath()
+   const secretKey = getSecretKey()
+   if (!fs.existsSync(dataDir)) {
+@@ -681,20 +723,48 @@ export const startServer = (onStatus?: (status: string) => void) => webuiService
+   }
+ })
+ 
++export const validateRemoteUrl = async (url: string): Promise<boolean> => {
++  try {
++    const response = await electronNet.fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(5000) })
++    return response.ok
++  } catch {
++    return false
++  }
++}
++
++export interface Connection {
++  id: string
++  name: string
++  type: 'local' | 'remote'
++  url: string
++}
++
+ export interface AppConfig {
++  language: string
+   version: number
++  defaultConnectionId: string | null
++  connections: Connection[]
+   automaticUpdates: boolean
+-  runInBackground: boolean
+   startMinimized: boolean
+   showMenuBarIcon: boolean
++  runInBackground: boolean
+   globalShortcut: string
++  spotlightShortcut: string
+   installDir: string
+   dataDir: string
+   localServer: {
+     port: number
+     serveOnLocalNetwork: boolean
++    managedBackend?: boolean
++    version?: string
+     autoUpdate: boolean
+   }
++  openTerminal: {
++    enabled: boolean
++    port: number
++    cwd: string
++    apiKey: string
++  }
+   llamaCpp: {
+     enabled: boolean
+     port: number
+@@ -705,17 +775,28 @@ export interface AppConfig {
+   }
+   ollama: { enabled: boolean; port: number; version: string }
+   envVars: Record<string, string>
++  showSidebar: boolean
++  spotlightPosition: { x: number; y: number } | null
++  spotlightClipboardPaste: boolean
++  voiceInputShortcut: string
++  voiceInputEnabled: boolean
++  callShortcut: string
++  callEnabled: boolean
+   windowBounds: { x: number; y: number; width: number; height: number } | null
+   windowMaximized: boolean
+ }
+ 
+ const DEFAULT_CONFIG: AppConfig = {
++  language: 'ru-RU',
+   version: 1,
++  defaultConnectionId: null,
++  connections: [],
+   automaticUpdates: false,
+-  runInBackground: true,
+   startMinimized: false,
+   showMenuBarIcon: true,
+-  globalShortcut: 'CommandOrControl+Shift+O',
++  runInBackground: true,
++  globalShortcut: 'Alt+CommandOrControl+O',
++  spotlightShortcut: 'Shift+CommandOrControl+I',
+   installDir: '',
+   dataDir: '',
+   localServer: {
+@@ -723,6 +804,11 @@ const DEFAULT_CONFIG: AppConfig = {
+     serveOnLocalNetwork: false,
+     autoUpdate: true
+   },
++  openTerminal: {
++    enabled: false,
++    cwd: '',
++    apiKey: ''
++  },
+   llamaCpp: {
+     enabled: false,
+     version: 'latest',
+@@ -731,6 +817,13 @@ const DEFAULT_CONFIG: AppConfig = {
+   },
+   ollama: { enabled: false, port: 11434, version: 'latest' },
+   envVars: {},
++  showSidebar: false,
++  spotlightPosition: null,
++  spotlightClipboardPaste: true,
++  voiceInputShortcut: 'Shift+CommandOrControl+Space',
++  voiceInputEnabled: true,
++  callShortcut: 'Shift+CommandOrControl+C',
++  callEnabled: true,
+   windowBounds: null,
+   windowMaximized: false
+ }

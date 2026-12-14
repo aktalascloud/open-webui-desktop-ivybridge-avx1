@@ -4,11 +4,21 @@
   "ownership": "applied-downstream-only",
   "project": "desktop",
   "upstream": "f09e8015f7ffa237f4f1b99177abf42c11cc99bc",
-  "snapshot_source": "7c7baf3959d4b827c6d480e34467e08c9a47a6b7",
-  "downstream_tree_without_patches": "66cbec028e1d30b3dcbb6428fac517bc95628a4c",
+  "snapshot_source": "535b36c7e3ffc52cf566117877b9ddcd0a648180",
+  "downstream_tree_without_patches": "c4597e2be99cc75055129dcdc2341cb85f893b24",
   "groups": [
     {
-      "patch": "01-projects.patch",
+      "patch": "01-python-download.patch",
+      "description": "Use one verified URL and SHA-256 for Python download, cache and extraction / Единые URL и SHA-256 для загрузки Python, кэша и распаковки.",
+      "paths": [
+        ".avx1/python-download.test.mjs",
+        ".avx1/toolchains.json",
+        "src/main/utils/index.ts"
+      ],
+      "sha256": "13e8895c967764a0b66850d6cd21bd5f424088d596204668dd37e35504eacc58"
+    },
+    {
+      "patch": "02-projects.patch",
       "description": "Connect local working directories to WebUI folders, nested projects and recent chats / Связывает рабочие каталоги с папками WebUI, подпапками и чатами.",
       "paths": [
         "src/preload/content-preload.ts",
@@ -18,7 +28,7 @@
       "sha256": "8c320b847d0be21b1268bc75be882e37dbdf50213335a94baf743d5c0c7b55bc"
     },
     {
-      "patch": "02-startup-lock.patch",
+      "patch": "03-startup-lock.patch",
       "description": "Protect Desktop startup with an optional PIN or password / Защищает запуск Desktop ПИН-кодом или паролем.",
       "paths": [
         "electron.vite.config.ts",
@@ -30,7 +40,7 @@
       "sha256": "816517e925f9ff579e823162fe343ed3cd4d5c93a7bb80a6338e98791c7045f7"
     },
     {
-      "patch": "03-connection-isolation.patch",
+      "patch": "04-connection-isolation.patch",
       "description": "Isolate WebView guests by connection and scope navigation and permissions / Изолирует WebView по подключениям и ограничивает навигацию и разрешения.",
       "paths": [
         ".avx1/connection-view.test.mjs",
@@ -44,7 +54,7 @@
       "sha256": "43f1c711ce36cc2e1a526c4daaba9161b3da06433ce61ac346a259730dc254c2"
     },
     {
-      "patch": "04-voice-shortcuts.patch",
+      "patch": "05-voice-shortcuts.patch",
       "description": "Bind microphone shortcuts to account sessions and add recorder UI and cues / Привязывает голосовые команды к сессии аккаунта, добавляет интерфейс записи и сигналы.",
       "paths": [
         ".avx1/voice-input-ipc.test.mjs",
@@ -62,7 +72,7 @@
       "sha256": "fa2a6fa33194561ef02411b1743e0730e679844d4c116e2f10f0825737ce3c97"
     },
     {
-      "patch": "05-managed-services.patch",
+      "patch": "06-managed-services.patch",
       "description": "Track independently launched WebUI and Terminal, showing readiness and logs in Desktop / Отслеживает независимо запущенные WebUI и Terminal, показывает готовность и логи в Desktop.",
       "paths": [
         ".avx1/managed-service.test.mjs",
@@ -71,7 +81,6 @@
         ".avx1/terminal-dock.test.mjs",
         "src/main/process/managedService.ts",
         "src/main/process/outputBuffer.ts",
-        "src/main/utils/index.ts",
         "src/main/utils/llamacpp.ts",
         "src/main/utils/ollama.ts",
         "src/main/utils/open-terminal.ts",
@@ -80,10 +89,10 @@
         "src/renderer/src/lib/components/Main/Settings/OpenTerminal.svelte",
         "src/shared/terminal.ts"
       ],
-      "sha256": "f3c911994419d902240b91a69e982d6c1375251abd837b72b0ff7642a2d856ce"
+      "sha256": "36d95b26941da34c8a5a90fadc37819db12e86837a44f34360c84e32a61fe301"
     },
     {
-      "patch": "06-localization.patch",
+      "patch": "07-localization.patch",
       "description": "Translate Desktop menus and connection settings / Переводит меню Desktop и настройки подключений.",
       "paths": [
         ".avx1/locale-allowlist.json",
@@ -104,7 +113,7 @@
       "sha256": "5206e6fbba320afe78b47423cba5efb02bfebb770e491b910cba6436dbf38adb"
     },
     {
-      "patch": "07-desktop-shell.patch",
+      "patch": "08-desktop-shell.patch",
       "description": "Wire connection and setup screens, IPC and the Refresh binding into the Desktop shell / Связывает окна подключения и настройки, IPC и кнопку обновления.",
       "paths": [
         ".avx1/frontend_contract.py",
@@ -139,7 +148,7 @@
       "sha256": "014c3d5f2114d7f4d61b1f695d199935635608975d6b7d2844f98e7befa6ebb9"
     },
     {
-      "patch": "08-updates.patch",
+      "patch": "09-updates.patch",
       "description": "Point updates to the fork’s installer and verify update policy / Направляет обновления на установщик форка и проверяет политику обновлений.",
       "paths": [
         ".avx1/desktop-update-policy.test.mjs",
@@ -150,7 +159,7 @@
       "sha256": "a3b32979b39f5f56898c6477b8782cb23c42ddd2be216dad41d98307ac4d5282"
     },
     {
-      "patch": "09-avx-pty.patch",
+      "patch": "10-avx-pty.patch",
       "description": "Build and verify the Windows PTY payload for AVX and LTCG / Собирает и проверяет Windows PTY с AVX и LTCG.",
       "paths": [
         ".avx1/desktop-native-reference.json",
@@ -161,7 +170,7 @@
       "sha256": "083795ab44ec0b8e32e3e410053db61d1e318c7f855ba3a7c9e07ac3779105f7"
     },
     {
-      "patch": "10-electron-packaging.patch",
+      "patch": "11-electron-packaging.patch",
       "description": "Set Electron dependencies, installer metadata, entitlements and packaged launch checks / Настраивает зависимости Electron, метаданные установщика, права и проверки запуска.",
       "paths": [
         ".avx1/fork_backend.py",
@@ -186,7 +195,7 @@
       "sha256": "3a45ca394b90ffa1f4aa0b9170bef9d3a50bf791858261e36a567213349f33b5"
     },
     {
-      "patch": "11-portable-install.patch",
+      "patch": "12-portable-install.patch",
       "description": "Provide portable build commands and the fork installer / Добавляет команды переносимой сборки и установщик.",
       "paths": [
         ".avx1/Install.cmd",
@@ -197,7 +206,7 @@
       "sha256": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9"
     },
     {
-      "patch": "12-ci-build.patch",
+      "patch": "13-ci-build.patch",
       "description": "Pin toolchains and package inputs, and run the fork build and publication checks / Закрепляет инструменты и входы сборки, запускает проверки пакетов и публикации.",
       "paths": [
         ".avx1/android_sdk.py",
@@ -205,15 +214,14 @@
         ".avx1/common.py",
         ".avx1/project.json",
         ".avx1/test_public_gate.py",
-        ".avx1/toolchains.json",
         ".gitattributes",
         ".github/workflows/avx1-build.yml",
         ".gitignore"
       ],
-      "sha256": "84857aa743c611e992e85543a1fccb320d85c09100431e06bf6dbf8ee72fd275"
+      "sha256": "39dda1c08613c2167b0ca4887b38d09dce7b2a55f6803515a3a8a913e0f448e5"
     },
     {
-      "patch": "13-project-docs.patch",
+      "patch": "14-project-docs.patch",
       "description": "Document fork setup, support and license terms / Описывает установку, поддержку и условия лицензирования форка.",
       "paths": [
         ".github/pull_request_template.md",
@@ -224,7 +232,7 @@
       "sha256": "4b2c7e9de5556f538cd8f49d42021f7d9ebee9438e0fc2fed5e0275ab49dccaf"
     },
     {
-      "patch": "14-fork-records.patch",
+      "patch": "15-fork-records.patch",
       "description": "Record fork changes, upstream reviews and qualification measurements / Хранит журнал изменений, разбор upstream и результаты проверок.",
       "paths": [
         ".avx1/PATCHES.json",
@@ -234,22 +242,23 @@
     }
   ],
   "files": {
-    "01-projects.patch": "8c320b847d0be21b1268bc75be882e37dbdf50213335a94baf743d5c0c7b55bc",
-    "02-startup-lock.patch": "816517e925f9ff579e823162fe343ed3cd4d5c93a7bb80a6338e98791c7045f7",
-    "03-connection-isolation.patch": "43f1c711ce36cc2e1a526c4daaba9161b3da06433ce61ac346a259730dc254c2",
-    "04-voice-shortcuts.patch": "fa2a6fa33194561ef02411b1743e0730e679844d4c116e2f10f0825737ce3c97",
-    "05-managed-services.patch": "f3c911994419d902240b91a69e982d6c1375251abd837b72b0ff7642a2d856ce",
-    "06-localization.patch": "5206e6fbba320afe78b47423cba5efb02bfebb770e491b910cba6436dbf38adb",
-    "07-desktop-shell.patch": "014c3d5f2114d7f4d61b1f695d199935635608975d6b7d2844f98e7befa6ebb9",
-    "08-updates.patch": "a3b32979b39f5f56898c6477b8782cb23c42ddd2be216dad41d98307ac4d5282",
-    "09-avx-pty.patch": "083795ab44ec0b8e32e3e410053db61d1e318c7f855ba3a7c9e07ac3779105f7",
-    "10-electron-packaging.patch": "3a45ca394b90ffa1f4aa0b9170bef9d3a50bf791858261e36a567213349f33b5",
-    "11-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
-    "12-ci-build.patch": "84857aa743c611e992e85543a1fccb320d85c09100431e06bf6dbf8ee72fd275",
-    "13-project-docs.patch": "4b2c7e9de5556f538cd8f49d42021f7d9ebee9438e0fc2fed5e0275ab49dccaf",
-    "14-fork-records.patch": "be70ad29a916471e5fa0cab9671f5a4bfc5ba9b74727c29ca97a14f3b9802ea7",
+    "01-python-download.patch": "13e8895c967764a0b66850d6cd21bd5f424088d596204668dd37e35504eacc58",
+    "02-projects.patch": "8c320b847d0be21b1268bc75be882e37dbdf50213335a94baf743d5c0c7b55bc",
+    "03-startup-lock.patch": "816517e925f9ff579e823162fe343ed3cd4d5c93a7bb80a6338e98791c7045f7",
+    "04-connection-isolation.patch": "43f1c711ce36cc2e1a526c4daaba9161b3da06433ce61ac346a259730dc254c2",
+    "05-voice-shortcuts.patch": "fa2a6fa33194561ef02411b1743e0730e679844d4c116e2f10f0825737ce3c97",
+    "06-managed-services.patch": "36d95b26941da34c8a5a90fadc37819db12e86837a44f34360c84e32a61fe301",
+    "07-localization.patch": "5206e6fbba320afe78b47423cba5efb02bfebb770e491b910cba6436dbf38adb",
+    "08-desktop-shell.patch": "014c3d5f2114d7f4d61b1f695d199935635608975d6b7d2844f98e7befa6ebb9",
+    "09-updates.patch": "a3b32979b39f5f56898c6477b8782cb23c42ddd2be216dad41d98307ac4d5282",
+    "10-avx-pty.patch": "083795ab44ec0b8e32e3e410053db61d1e318c7f855ba3a7c9e07ac3779105f7",
+    "11-electron-packaging.patch": "3a45ca394b90ffa1f4aa0b9170bef9d3a50bf791858261e36a567213349f33b5",
+    "12-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
+    "13-ci-build.patch": "39dda1c08613c2167b0ca4887b38d09dce7b2a55f6803515a3a8a913e0f448e5",
+    "14-project-docs.patch": "4b2c7e9de5556f538cd8f49d42021f7d9ebee9438e0fc2fed5e0275ab49dccaf",
+    "15-fork-records.patch": "be70ad29a916471e5fa0cab9671f5a4bfc5ba9b74727c29ca97a14f3b9802ea7",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
-    "series": "392acc37c7b7cb8f79da3f7862413e70703ed29173d2bc3ad935bb47d44f0be7",
-    "README.md": "4a7c7292946d7b0f0f4321642b42a9e264d1856137e3bac6ffa6f1cb1ecb6b26"
+    "series": "a2e59c713689228eb9ca0f81a4b17996d1f7f5bd0b16d7c292358912b2e0f49b",
+    "README.md": "23d959f9dd3b3b47b0069592b87e1fae7c0f48796397bf7175ea3e33174dc6c1"
   }
 }
