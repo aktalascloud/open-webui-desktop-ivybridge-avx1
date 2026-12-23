@@ -790,7 +790,7 @@ index 2e2ec8d0a8167da49f44a6b71ea5e5ed33382fb6..26b5bf745595ad1e2ffc7163d5941b99
 +  eslintConfigPrettier
 +)
 diff --git a/package-lock.json b/package-lock.json
-index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270f965140a 100644
+index a8ad380ff59f064fef2e46a5e487db8baf563991..1928811b35a92532e11b0308274a0d40523f2890 100644
 --- a/package-lock.json
 +++ b/package-lock.json
 @@ -24,7 +24,7 @@
@@ -802,7 +802,21 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
          "tippy.js": "^6.3.7"
        },
        "devDependencies": {
-@@ -47,13 +47,13 @@
+@@ -33,7 +33,7 @@
+         "@electron-toolkit/tsconfig": "^2.0.0",
+         "@sveltejs/vite-plugin-svelte": "^6.2.0",
+         "@types/node": "^22.19.1",
+-        "electron": "45.2.1",
++        "electron": "45.8.2",
+         "electron-builder": "^26.0.12",
+         "electron-vite": "^5.0.0",
+         "eslint": "^9.39.1",
+@@ -43,17 +43,17 @@
+         "svelte": "^5.45.6",
+         "svelte-check": "^4.3.4",
+         "typescript": "^5.9.3",
+-        "vite": "^7.2.6"
++        "vite": "^7.3.8"
        }
      },
      "node_modules/@babel/code-frame": {
@@ -1221,6 +1235,19 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
      "node_modules/@electron/get": {
        "version": "5.1.0",
        "resolved": "https://registry.npmjs.org/@electron/get/-/get-5.1.0.tgz",
+@@ -548,9 +487,9 @@
+       }
+     },
+     "node_modules/@electron/get/node_modules/semver": {
+-      "version": "7.8.5",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
 @@ -600,29 +539,6 @@
          "node": ">=10"
        }
@@ -1633,7 +1660,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
        "license": "MIT"
      },
      "node_modules/@jridgewell/trace-mapping": {
-@@ -1698,47 +1496,92 @@
+@@ -1698,44 +1496,89 @@
          "node": ">=10"
        }
      },
@@ -1701,9 +1728,6 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
      },
 -    "node_modules/@popperjs/core": {
 -      "version": "2.11.8",
--      "resolved": "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz",
--      "integrity": "sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==",
--      "license": "MIT",
 +    "node_modules/@peculiar/utils": {
 +      "version": "2.0.3",
 +      "resolved": "https://registry.npmjs.org/@peculiar/utils/-/utils-2.0.3.tgz",
@@ -1746,12 +1770,9 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
 +    },
 +    "node_modules/@popperjs/core": {
 +      "version": "2.11.8",
-+      "resolved": "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz",
-+      "integrity": "sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==",
-+      "license": "MIT",
-       "funding": {
-         "type": "opencollective",
-         "url": "https://opencollective.com/popperjs"
+       "resolved": "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz",
+       "integrity": "sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==",
+       "license": "MIT",
 @@ -2083,9 +1926,9 @@
        }
      },
@@ -2988,6 +3009,19 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
      "node_modules/ejs": {
        "version": "3.1.10",
        "resolved": "https://registry.npmjs.org/ejs/-/ejs-3.1.10.tgz",
+@@ -4039,9 +3813,9 @@
+       }
+     },
+     "node_modules/electron": {
+-      "version": "45.2.1",
+-      "resolved": "https://registry.npmjs.org/electron/-/electron-45.2.1.tgz",
+-      "integrity": "sha512-t433yuo8Kh8WG/mTStnPRT/NtpWw8A+caNLJgeU0tS/FlfOkeNEntFsac4ViLgDxZOmDe7BeSkOANVqrqNHhDA==",
++      "version": "45.8.2",
++      "resolved": "https://registry.npmjs.org/electron/-/electron-45.8.2.tgz",
++      "integrity": "sha512-m8Nk0X0bvjDBzMiFaOAW55ZuL/Bd8E76RpWfKCLDnQSNck+pVjAVybLfSAd5ju6boPpZsetOKpTs/7/RND9mTQ==",
+       "license": "MIT",
+       "dependencies": {
+         "@electron-internal/extract-zip": "^1.0.1",
 @@ -4057,18 +3831,18 @@
        }
      },
@@ -4487,9 +4521,9 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
 -      "version": "7.3.1",
 -      "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.1.tgz",
 -      "integrity": "sha512-w+N7Hifpc3gRjZ63vYBXA56dvvRlNWRczTdmCBBa+CotUzAPf5b7YMdMR/8CQoeYE5LX3W4wj6RYTgonm1b9DA==",
-+      "version": "7.3.7",
-+      "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.7.tgz",
-+      "integrity": "sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==",
++      "version": "7.3.8",
++      "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.8.tgz",
++      "integrity": "sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==",
        "license": "MIT",
        "dependencies": {
 -        "esbuild": "^0.27.0",
@@ -4942,7 +4976,7 @@ index a8ad380ff59f064fef2e46a5e487db8baf563991..f5c054eafbd89495636230dd92851270
        "optional": true,
        "peer": true,
 diff --git a/package.json b/package.json
-index b865ca8daa84453c62fc9e44c770ba1e27c774e7..aee9625ece99e743d9c0f3ead656568572bf2ea0 100644
+index b865ca8daa84453c62fc9e44c770ba1e27c774e7..87be8b220a79a373e653f8c32566980008b7aa87 100644
 --- a/package.json
 +++ b/package.json
 @@ -10,9 +10,9 @@
@@ -4967,6 +5001,23 @@ index b865ca8daa84453c62fc9e44c770ba1e27c774e7..aee9625ece99e743d9c0f3ead6565685
      "tippy.js": "^6.3.7"
    },
    "devDependencies": {
+@@ -47,7 +47,7 @@
+     "@electron-toolkit/tsconfig": "^2.0.0",
+     "@sveltejs/vite-plugin-svelte": "^6.2.0",
+     "@types/node": "^22.19.1",
+-    "electron": "45.2.1",
++    "electron": "45.8.2",
+     "electron-builder": "^26.0.12",
+     "electron-vite": "^5.0.0",
+     "eslint": "^9.39.1",
+@@ -57,6 +57,6 @@
+     "svelte": "^5.45.6",
+     "svelte-check": "^4.3.4",
+     "typescript": "^5.9.3",
+-    "vite": "^7.2.6"
++    "vite": "^7.3.8"
+   }
+ }
 diff --git a/svelte.config.mjs b/svelte.config.mjs
 index 1a90ad4fe40af5b4db74a1944d16152fc278c7ac..20f24fc93dcdff0743570f33bde82ec23f495462 100644
 --- a/svelte.config.mjs
