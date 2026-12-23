@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "desktop",
   "upstream": "f09e8015f7ffa237f4f1b99177abf42c11cc99bc",
-  "snapshot_source": "73b167de48a02db2282edf7388c7ca13f2937cf5",
-  "downstream_tree_without_patches": "408b5a6226818bd4b6f27d20fce068cb5b7ca38d",
+  "snapshot_source": "383e6a3d408131c647bf110983612fd4c5c49cc0",
+  "downstream_tree_without_patches": "d25bb751530a2bad226cc20a6c7cbc8efda6a7a4",
   "groups": [
     {
       "patch": "01-python-download.patch",
@@ -156,7 +156,7 @@
         "dev-app-update.yml",
         "src/main/updater.ts"
       ],
-      "sha256": "a09dd481bd103f70ab0a7ea8b23cb49c826418fbee8b756eeac6272c58ccfb63"
+      "sha256": "ac9d15f259b3b2bebb515f5da6a1bebfbafa4baf53c4cd284e57a8c494761861"
     },
     {
       "patch": "10-avx-pty.patch",
@@ -250,7 +250,7 @@
     "06-managed-services.patch": "36d95b26941da34c8a5a90fadc37819db12e86837a44f34360c84e32a61fe301",
     "07-localization.patch": "5206e6fbba320afe78b47423cba5efb02bfebb770e491b910cba6436dbf38adb",
     "08-desktop-shell.patch": "014c3d5f2114d7f4d61b1f695d199935635608975d6b7d2844f98e7befa6ebb9",
-    "09-updates.patch": "a09dd481bd103f70ab0a7ea8b23cb49c826418fbee8b756eeac6272c58ccfb63",
+    "09-updates.patch": "ac9d15f259b3b2bebb515f5da6a1bebfbafa4baf53c4cd284e57a8c494761861",
     "10-avx-pty.patch": "10ef8cb92bc48d3275ec0c3cb417f5ce164a97d6a14da6069d5bfa53abd95b42",
     "11-electron-packaging.patch": "bc0f1032d107fafe742e1843f78d7736843ecb408f46a3f2fe201f05ce78ba9f",
     "12-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
@@ -259,6 +259,6 @@
     "15-fork-records.patch": "20e7b065cbe782bf407559d8f0c1d2c9fa55ab13820faa198de1a15f52fcb74b",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     "series": "a2e59c713689228eb9ca0f81a4b17996d1f7f5bd0b16d7c292358912b2e0f49b",
-    "README.md": "68f0a74c33d7dd5bceb55878b5ad5e80a8d9db7585ff6bb27e1f65780c4c0328"
+    "README.md": "fca680e850ecc4ff98b029725f3510514a439f950795d56c628ddd1e32e41250"
   }
 }
