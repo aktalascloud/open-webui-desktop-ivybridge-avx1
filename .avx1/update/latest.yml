@@ -1,8 +1,8 @@
-version: 0.1.5-avx1.20261214.27
+version: 0.1.5-avx1.20261223.28
 files:
-  - url: https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/download/daily-20261214-14ee4983/Open-WebUI-AVX1-Setup.exe
-    sha512: nZ5wBg4Z/SQXvRvEqbJscqqPi7tqV0Gu0DS7nZgVZlbiwnblQc2da8Fg9QmB4zbT6tG7k1ibjLwWXh/lKlxXYg==
-    size: 132575445
-path: https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/download/daily-20261214-14ee4983/Open-WebUI-AVX1-Setup.exe
-sha512: nZ5wBg4Z/SQXvRvEqbJscqqPi7tqV0Gu0DS7nZgVZlbiwnblQc2da8Fg9QmB4zbT6tG7k1ibjLwWXh/lKlxXYg==
-releaseDate: "2026-12-14T09:42:06.139082+00:00"
+  - url: https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/download/daily-20261223-b9df0fb1/Open-WebUI-AVX1-Setup.exe
+    sha512: fx7LgMGTteGD+JruM2PjLAb/tbwATds3rN8kRIsIpVD4EWHFYm/J2CXrnujpB662cmsnirynuhvgKhayG7F4EQ==
+    size: 132861002
+path: https://github.com/aktalascloud/open-webui-desktop-ivybridge-avx1/releases/download/daily-20261223-b9df0fb1/Open-WebUI-AVX1-Setup.exe
+sha512: fx7LgMGTteGD+JruM2PjLAb/tbwATds3rN8kRIsIpVD4EWHFYm/J2CXrnujpB662cmsnirynuhvgKhayG7F4EQ==
+releaseDate: "2026-12-23T06:21:38.290915+00:00"
