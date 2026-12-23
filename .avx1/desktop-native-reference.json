@@ -35,6 +35,11 @@
       "package_json_sha256": "172de24697324353a5fdef8280ed154536939f8bf5e0dba3a0489b6b8e1a9c83",
       "package_lock_sha256": "0deb370602dd563646b481bd8bd5b76f2cb78f2b0b368aada70d2ae0d9b70a8c",
       "reason": "Tar 8 archive extraction update. Electron, node-pty and node-addon-api lock entries match the qualified native build."
+    },
+    {
+      "package_json_sha256": "d14cc25c14d77d6794054235c985f428f18d7b126454c0a1fc80373e7ae05238",
+      "package_lock_sha256": "3d08a0f29b4f1079ff3a814b1390705be7645d7c63ef47b41019905fdd19ab3f",
+      "reason": "Electron 45.8.2 on the same Electron 45 ABI, Vite 7.3.8, @electron/get semver 7.8.6. Unchanged node-pty and node-addon-api. Verify the packaged PTY before replacing Desktop."
     }
   ]
 }
